@@ -1,0 +1,29 @@
+import Image from 'next/image'
+import { photos } from '@/data/site'
+
+export function Photos() {
+  return (
+    <section id="photos" className="scroll-mt-20 border-t border-border">
+      <div className="mx-auto max-w-5xl px-6 py-20 md:py-28">
+        <h2 className="text-3xl font-medium tracking-tight">Photos</h2>
+        <div className="mt-10 grid gap-12 md:grid-cols-2">
+          {photos.map((photo) => (
+            <figure key={photo.src}>
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                width={photo.width}
+                height={photo.height}
+                sizes="(min-width: 768px) 40vw, 100vw"
+                className="h-auto w-full rounded-md"
+              />
+              <figcaption className="mt-3 text-sm leading-6 text-muted-foreground">
+                {photo.caption}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

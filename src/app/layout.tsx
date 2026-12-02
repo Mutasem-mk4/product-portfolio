@@ -1,113 +1,119 @@
-import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
-import { ThemeProvider } from '@/lib/theme-context';
-import './globals.css';
+import type { Metadata, Viewport } from 'next'
+import { Geist, Geist_Mono, Rubik } from 'next/font/google'
+import { profiles } from '@/data/site'
+import './globals.css'
 
 const geistSans = Geist({
   subsets: ['latin'],
   variable: '--font-geist-sans',
-});
+  display: 'swap',
+})
 
 const geistMono = Geist_Mono({
   subsets: ['latin'],
   variable: '--font-geist-mono',
-});
+  display: 'swap',
+})
+
+const rubik = Rubik({
+  subsets: ['arabic', 'latin'],
+  variable: '--font-rubik',
+  display: 'swap',
+})
+
+const title = 'Mutasem Kharma (معتصم خرما) · Student developer in Amman'
+const description =
+  'Computer engineering student in Amman. Software on GitHub, freelance work on Mostaql and Khamsat, and mutasem.tech — lessons on using AI to study.'
 
 export const metadata: Metadata = {
-  title: 'Mutasem Kharma (معتصم خرما) | Security Engineer & Builder',
-  description: 'Portfolio of Mutasem Kharma (معتصم خرما) — Offensive Security Engineer & Full-Stack Developer. Expert in eBPF, AI security frameworks, and production systems.',
-  keywords: ['معتصم خرما', 'Mutasem Kharma', 'Security Engineer', 'eBPF Specialist', 'Jordan', 'عمان', 'الأردن'],
+  metadataBase: new URL('https://mutasem.tech'),
+  title,
+  description,
+  keywords: [
+    'Mutasem Kharma',
+    'معتصم خرما',
+    'Moatasem Khorma',
+    'mutasem.tech',
+    'Amman',
+    'Jordan',
+  ],
+  alternates: { canonical: '/' },
   openGraph: {
-    title: 'Mutasem Kharma (معتصم خرما) | Security Engineer & Builder',
-    description: 'Portfolio of Mutasem Kharma (معتصم خرما), focusing on low-level system observation and autonomous security agents.',
+    title,
+    description,
     url: 'https://mutasem.tech/',
-    siteName: 'Mutasem Kharma Portfolio',
+    siteName: 'Mutasem Kharma',
     images: [
       {
-        url: 'https://mutasem.tech/moatasem-khorma.jpg',
-        width: 800,
-        height: 800,
-        alt: 'Mutasem Kharma (معتصم خرما) Official Portrait',
+        url: '/moatasem-khorma.jpg',
+        width: 602,
+        height: 536,
+        alt: 'Portrait of Mutasem Kharma',
       },
     ],
-    locale: 'ar_JO',
+    locale: 'en',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Mutasem Kharma (معتصم خرما) | Security Engineer & Builder',
-    description: 'Portfolio of Mutasem Kharma (معتصم خرما), focusing on low-level system observation and autonomous security agents.',
-    images: ['https://mutasem.tech/moatasem-khorma.jpg'],
+    title,
+    description,
+    images: ['/moatasem-khorma.jpg'],
   },
-};
+  robots: { index: true, follow: true },
+}
+
+export const viewport: Viewport = {
+  themeColor: '#141311',
+  colorScheme: 'dark',
+}
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: React.ReactNode
 }>) {
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Person',
-        '@id': 'https://mutasem.tech/#person',
-        'name': 'Mutasem Kharma',
-        'alternateName': ['معتصم خرما', 'Moatasem Khorma', 'معتصم خرمة'],
-        'url': 'https://mutasem.tech/',
-        'image': 'https://mutasem.tech/moatasem-khorma.jpg',
-        'jobTitle': 'Security Engineer & Full-Stack Developer',
-        'address': {
-          '@type': 'PostalAddress',
-          'addressLocality': 'Amman',
-          'addressCountry': 'Jordan',
-        },
-        'sameAs': [
-          'https://github.com/Mutasem-mk4',
-          'https://www.linkedin.com/in/mutasem-kharma-668499289/',
-        ],
-        'description': 'Offensive Security Engineer & Full-Stack Developer specializing in eBPF and autonomous security frameworks.',
-      },
-      {
-        '@type': 'ImageObject',
-        '@id': 'https://mutasem.tech/#official-photo',
-        'name': 'Mutasem Kharma Official Portrait (معتصم خرما)',
-        'contentUrl': 'https://mutasem.tech/moatasem-khorma.jpg',
-        'caption': 'Mutasem Kharma (معتصم خرما) — Security Engineer Official Portrait',
-        'author': { '@id': 'https://mutasem.tech/#person' },
-      },
-      {
-        '@type': 'ImageObject',
-        '@id': 'https://mutasem.tech/#crown-prince-photo',
-        'name': 'Mutasem Kharma at Crown Prince Foundation (معتصم خرما في مؤسسة ولي العهد)',
-        'contentUrl': 'https://mutasem.tech/moatasem-khorma-work-crown-prince-foundation.jpg',
-        'caption': 'Mutasem Kharma (معتصم خرما) developing security tools at Crown Prince Foundation',
-        'author': { '@id': 'https://mutasem.tech/#person' },
-      },
-      {
-        '@type': 'ImageObject',
-        '@id': 'https://mutasem.tech/#zinc-event-photo',
-        'name': 'Mutasem Kharma at Zain Innovation Campus ZINC (معتصم خرما في منصة زين للإبداع)',
-        'contentUrl': 'https://mutasem.tech/moatasem-khorma-zinc-zain-event.jpg',
-        'caption': 'Mutasem Kharma (معتصم خرما) at Zain Innovation Campus / Zain Esports',
-        'author': { '@id': 'https://mutasem.tech/#person' },
-      },
+    '@type': 'Person',
+    '@id': 'https://mutasem.tech/#person',
+    name: 'Mutasem Kharma',
+    alternateName: ['معتصم خرما', 'Moatasem Khorma', 'معتصم خرمة'],
+    url: 'https://mutasem.tech/',
+    image: 'https://mutasem.tech/moatasem-khorma.jpg',
+    jobTitle: 'Computer engineering student',
+    email: `mailto:${profiles.email}`,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Amman',
+      addressCountry: 'Jordan',
+    },
+    sameAs: [
+      profiles.github,
+      profiles.linkedin,
+      profiles.x,
+      profiles.youtube,
+      profiles.instagram,
+      profiles.tiktok,
+      profiles.mostaql,
+      profiles.khamsat,
     ],
-  };
+    description,
+  }
 
   return (
-    <html lang="en" data-theme="vercel" suppressHydrationWarning>
-      <head>
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable} ${rubik.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="font-sans antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-      </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}
-      >
-        <ThemeProvider>{children}</ThemeProvider>
+        {children}
       </body>
     </html>
-  );
+  )
 }

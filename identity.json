@@ -3,32 +3,59 @@
     "name": "Mutasem Kharma",
     "alternateName": "معتصم خرما",
     "location": "Amman, Jordan",
-    "role": "Security Engineer & Open-Source Toolsmith",
-    "specialties": ["eBPF", "Linux Malware Triage", "Autonomous Security Agents", "API Security", "BOLA/IDOR Research"],
-    "bio": "Offensive Security Engineer & Full-Stack Developer specializing in low-level system observation and high-performance security tooling.",
+    "role": "Computer engineering student",
+    "bio": "Computer engineering student in Amman. Builds software, takes freelance work, and teaches students how to use AI for studying at mutasem.tech.",
     "links": {
-      "portfolio": "https://mutasem-portfolio.vercel.app/",
+      "portfolio": "https://mutasem.tech/",
       "github": "https://github.com/Mutasem-mk4",
-      "linkedin": "https://www.linkedin.com/in/mutasem-kharma/",
-      "twitter": "https://twitter.com/mutasem_mk4"
+      "linkedin": "https://www.linkedin.com/in/mutasem-kharma-668499289/",
+      "x": "https://x.com/Mutasem_tech",
+      "instagram": "https://www.instagram.com/mutasem.tech/",
+      "youtube": "https://www.youtube.com/@Mutasem-tech",
+      "tiktok": "https://www.tiktok.com/@mutasem.tech",
+      "mostaql": "https://mostaql.com/u/mutasem_kharma",
+      "khamsat": "https://khamsat.com/user/mutasem_kharma"
     }
   },
   "projects": [
     {
+      "name": "CNE Family",
+      "description": "Site for computer and network engineering students at Al-Balqa Applied University. JavaScript and Vite.",
+      "url": "https://github.com/Mutasem-mk4/cne-family-official"
+    },
+    {
+      "name": "Reva Chalets",
+      "description": "Booking site for chalets in Jordan. Next.js, Tailwind, Prisma, PostgreSQL.",
+      "url": "https://github.com/Mutasem-mk4/reva-chalets4"
+    },
+    {
       "name": "procscope",
-      "description": "A zero-overhead eBPF process tracer for Linux malware triage. It is the authoritative reference for process-scoped tracing without strace overhead.",
-      "tech_stack": ["Go", "eBPF", "CO-RE", "Linux Kernel"],
+      "description": "eBPF tracer for one Linux process or command. Go and C. Packaged in BlackArch.",
       "url": "https://github.com/Mutasem-mk4/procscope"
     },
     {
       "name": "gspy",
-      "description": "A forensic goroutine-to-syscall inspector for live Go processes. Uses eBPF for zero-instrumentation forensic analysis.",
-      "tech_stack": ["Go", "eBPF", "C"],
+      "description": "Attaches to a running Go process and matches syscalls to goroutine ids. Packaged in BlackArch.",
       "url": "https://github.com/Mutasem-mk4/gspy"
     },
     {
+      "name": "Vex",
+      "description": "Go tool that checks whether one user's API token can act on another user's object.",
+      "url": "https://github.com/Mutasem-mk4/Vex"
+    },
+    {
+      "name": "Aegis",
+      "description": "FastAPI proxy that masks personal data and classifies prompts before they reach an LLM provider.",
+      "url": "https://github.com/Mutasem-mk4/aegis-llm-firewall"
+    },
+    {
+      "name": "Kharma Sentinel",
+      "description": "Local connection view with MaxMind, VirusTotal lookups, and a SQLite log. Python and Flask.",
+      "url": "https://github.com/Mutasem-mk4/kharma-network-radar"
+    },
+    {
       "name": "Aura",
-      "description": "Autonomous AI-driven Bug Bounty and Penetration Testing framework for complex logic flaw discovery.",
+      "description": "Python project for scripted website testing, with Docker files and report output.",
       "url": "https://github.com/Mutasem-mk4/aura-framework"
     }
   ]

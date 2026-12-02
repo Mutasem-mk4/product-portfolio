@@ -1,101 +1,91 @@
-'use client';
+'use client'
 
-import Link from 'next/link';
-import { Button } from '@/components/ui/button';
-import {
-  Sheet,
-  SheetContent,
-  SheetTrigger,
-} from '@/components/ui/sheet';
+import { useEffect, useState } from 'react'
 
-const navLinks = [
-  { label: 'Projects', href: '#projects' },
-  { label: 'Highlights', href: '#highlights' },
-  { label: 'Education', href: '#education' },
-  { label: 'Gallery', href: '#gallery' },
-  { label: 'Stack', href: '#stack' },
+const links = [
+  { label: 'About', href: '#about' },
+  { label: 'Work', href: '#work' },
+  { label: 'Photos', href: '#photos' },
   { label: 'Contact', href: '#contact' },
-  { label: 'GitHub', href: 'https://github.com/Mutasem-mk4', external: true },
-];
+]
 
 export function Nav() {
-  const handleGetInTouch = (e: React.MouseEvent) => {
-    e.preventDefault();
-    const contactElem = document.getElementById('contact');
-    if (contactElem) {
-      contactElem.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      window.location.href = 'mailto:kharma.mutasem@gmail.com';
+  const [open, setOpen] = useState(false)
+
+  useEffect(() => {
+    if (!open) return
+    function onKey(event: KeyboardEvent) {
+      if (event.key === 'Escape') setOpen(false)
     }
-  };
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
 
   return (
-    <nav className="sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
-      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-        <Link
-          href="/"
-          className="text-base font-semibold tracking-tight text-foreground hover:text-primary transition-colors"
-        >
+    <header className="sticky top-0 z-40 border-b border-border bg-background">
+      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-6">
+        <a href="#top" className="text-sm font-medium tracking-tight">
           Mutasem Kharma
-        </Link>
+        </a>
 
-        {/* Desktop */}
-        <div className="hidden md:flex items-center gap-6">
-          {navLinks.map((link) => (
-            <Link
+        <nav aria-label="Primary" className="hidden items-center gap-6 md:flex">
+          {links.map((link) => (
+            <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-              {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              className="text-sm text-muted-foreground hover:text-foreground"
             >
               {link.label}
-            </Link>
+            </a>
           ))}
-          <a href="#contact" onClick={handleGetInTouch}>
-            <Button size="sm" className="rounded-full">
-              Get in Touch
-            </Button>
+          <a
+            href="https://github.com/Mutasem-mk4"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm text-muted-foreground hover:text-foreground"
+          >
+            GitHub
           </a>
-        </div>
+        </nav>
 
-        {/* Mobile */}
-        <Sheet>
-          <SheetTrigger>
-            <Button variant="ghost" size="icon" className="md:hidden">
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M3.75 9h16.5m-16.5 6.75h16.5" />
-              </svg>
-            </Button>
-          </SheetTrigger>
-          <SheetContent side="right">
-            <div className="flex flex-col gap-4 mt-8">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="text-base font-medium text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  {link.label}
-                </Link>
-              ))}
-              <a href="#contact" onClick={handleGetInTouch}>
-                <Button className="w-full mt-4">
-                  Get in Touch
-                </Button>
-              </a>
-            </div>
-          </SheetContent>
-        </Sheet>
+        <button
+          type="button"
+          className="min-h-11 px-2 text-sm text-foreground md:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          onClick={() => setOpen((value) => !value)}
+        >
+          {open ? 'Close' : 'Menu'}
+        </button>
       </div>
-    </nav>
-  );
+
+      {open ? (
+        <nav
+          id="mobile-menu"
+          aria-label="Mobile"
+          className="border-t border-border px-6 py-2 md:hidden"
+        >
+          {links.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="block py-3 text-base"
+              onClick={() => setOpen(false)}
+            >
+              {link.label}
+            </a>
+          ))}
+          <a
+            href="https://github.com/Mutasem-mk4"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block py-3 text-base"
+            onClick={() => setOpen(false)}
+          >
+            GitHub
+          </a>
+        </nav>
+      ) : null}
+    </header>
+  )
 }

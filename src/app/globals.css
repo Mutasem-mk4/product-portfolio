@@ -1,69 +1,60 @@
 @import "tailwindcss";
 
 @theme {
-  /* Vercel Design System Tokens */
-  --color-background: #ffffff;
-  --color-foreground: #171717;
-  --color-muted: #fafafa;
-  --color-muted-foreground: #4d4d4d;
-  --color-border: rgba(0, 0, 0, 0.08);
-  --color-card: #ffffff;
-  --color-card-foreground: #171717;
-  --color-popover: #ffffff;
-  --color-popover-foreground: #171717;
-  --color-primary: #171717;
-  --color-primary-foreground: #ffffff;
-  --color-secondary: #fafafa;
-  --color-secondary-foreground: #171717;
-  --color-accent: #fafafa;
-  --color-accent-foreground: #171717;
-  --color-destructive: #ff5b4f;
-  --color-destructive-foreground: #ffffff;
-  --color-input: rgba(0, 0, 0, 0.08);
-  --color-ring: rgba(0, 0, 0, 0.08);
+  --color-background: #141311;
+  --color-foreground: #f3efe6;
+  --color-muted: #1c1b18;
+  --color-muted-foreground: #a39e93;
+  --color-border: #2e2b26;
+  --color-card: #1c1b18;
+  --color-card-foreground: #f3efe6;
+  --color-popover: #1c1b18;
+  --color-popover-foreground: #f3efe6;
+  --color-primary: #e0a44a;
+  --color-primary-foreground: #1a1408;
+  --color-secondary: #1c1b18;
+  --color-secondary-foreground: #f3efe6;
+  --color-accent: #e0a44a;
+  --color-accent-foreground: #1a1408;
+  --color-destructive: #e0a44a;
+  --color-destructive-foreground: #1a1408;
+  --color-input: #2e2b26;
+  --color-ring: #e0a44a;
 
-  /* Workflow accents */
-  --color-develop: #0a72ef;
-  --color-preview: #de1d8d;
-  --color-ship: #ff5b4f;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-ar: var(--font-rubik), var(--font-geist-sans), sans-serif;
 
-  /* Neutral scale */
-  --color-gray-50: #fafafa;
-  --color-gray-100: #ebebeb;
-  --color-gray-400: #808080;
-  --color-gray-500: #666666;
-  --color-gray-600: #4d4d4d;
-  --color-gray-900: #171717;
-
-  /* Typography */
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-
-  /* Radius */
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 8px;
   --radius-xl: 12px;
 }
 
-/* Base styles */
-* {
-  border-color: var(--color-border);
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 body {
   background-color: var(--color-background);
   color: var(--color-foreground);
-  font-feature-settings: "liga";
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
 }
 
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
-}
-
-/* Selection */
 ::selection {
-  background-color: var(--color-primary);
-  color: var(--color-primary-foreground);
+  background-color: #e0a44a;
+  color: #1a1408;
+}
+
+:focus-visible {
+  outline: 2px solid #e0a44a;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
