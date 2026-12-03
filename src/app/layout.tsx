@@ -21,9 +21,10 @@ const rubik = Rubik({
   display: 'swap',
 })
 
-const title = 'Mutasem Kharma (معتصم خرما) · Student developer in Amman'
+const title =
+  'Mutasem Kharma (معتصم خرما) · Computer Engineering student'
 const description =
-  'Computer engineering student in Amman. Software on GitHub, freelance work on Mostaql and Khamsat, and mutasem.tech — lessons on using AI to study.'
+  'Computer engineering student in Amman building AI agents and automation. Senior year at Al-Balqa Applied University, expected graduation 2027.'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://mutasem.tech'),
@@ -93,10 +94,6 @@ export default function RootLayout({
       profiles.linkedin,
       profiles.x,
       profiles.youtube,
-      profiles.instagram,
-      profiles.tiktok,
-      profiles.mostaql,
-      profiles.khamsat,
     ],
     description,
   }

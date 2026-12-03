@@ -1,5 +1,4 @@
-import { TextLink } from '@/components/text-link'
-import { elsewhere, profiles, study } from '@/data/site'
+import { elsewhere, study } from '@/data/site'
 
 export function About() {
   return (
@@ -8,24 +7,14 @@ export function About() {
         <h2 className="text-3xl font-medium tracking-tight">About</h2>
         <div className="mt-8 max-w-2xl space-y-5 text-[1.0625rem] leading-7 text-muted-foreground">
           <p>
-            I study computer engineering in Amman and spend the rest of the
-            time building. Some of it is a site for a specific group of
-            people. Some of it is a small Linux tool that answers one question
-            about a running program.
+            I am a senior computer engineering student in Amman. I build
+            autonomous AI agents and Python workflows, and I turn operational
+            steps into event-driven pipelines with LangGraph, REST APIs, and
+            structured data.
           </p>
           <p>
-            I am interested in security and in AI. A few of the repositories
-            below are how I have been learning both.
-          </p>
-          <p>
-            mutasem.tech is the teaching half. I show students how to use AI
-            while studying, in a way that helps them understand the material.
-            The lessons are on <TextLink href={profiles.instagram} external>Instagram</TextLink>,{' '}
-            <TextLink href={profiles.youtube} external>YouTube</TextLink>,{' '}
-            <TextLink href={profiles.tiktok} external>TikTok</TextLink>, and{' '}
-            <TextLink href={profiles.x} external>X</TextLink>.
-            Freelance work is on <TextLink href={profiles.mostaql} external>Mostaql</TextLink>{' '}
-            and <TextLink href={profiles.khamsat} external>Khamsat</TextLink>.
+            The open-source work is Linux tooling in Go. procscope and gspy
+            are packaged in BlackArch and listed in Awesome Go.
           </p>
         </div>
 
@@ -47,7 +36,7 @@ export function About() {
           ))}
         </div>
 
-        <h3 className="mt-16 text-xl font-medium">Elsewhere</h3>
+        <h3 className="mt-16 text-xl font-medium">Awards and activities</h3>
         <ul className="mt-6 max-w-2xl space-y-5">
           {elsewhere.map((item) => (
             <li key={item.title}>
@@ -60,7 +49,9 @@ export function About() {
         </ul>
 
         <p className="mt-12 max-w-2xl text-[1.0625rem] leading-7 text-muted-foreground">
-          Public code is mostly Go, Python, C, JavaScript, and TypeScript.
+          Python, Go, C, Bash, and SQL. LangGraph, multi-agent workflows, and
+          LLM orchestration. REST APIs and webhooks. Linux, Git, GitHub, and
+          CI/CD.
         </p>
       </div>
     </section>

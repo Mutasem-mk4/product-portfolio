@@ -1,56 +1,96 @@
 /**
  * Copy for mutasem.tech.
  *
- * Facts come from this repository (including the CV in public/), the
- * linked GitHub repositories, and the BlackArch packaging repos.
- * Anything still unknown is a TODO below. Do not invent a fill-in.
+ * Resume facts are from public/Mutasem_Kharma_Resume.pdf.
+ * Older repository notes stay only where a public repo already
+ * supported them. Do not invent a fill-in.
  *
- * TODOs for Mutasem — exact spots:
- * 1. microsoft-hackathon — elsewhere[], first item. CV says first place only.
- * 2. volunteer-org — elsewhere[], third item. CV names no organization.
- * 3. crown-prince-caption — photos[0]. File name says "work"; CV lists no role.
- * 4. zain-caption — photos[1]. No event name in the repo.
- * 5. reva-live-url — projects "Reva Chalets" links. GitHub homepage is empty.
- * 6. awesome-go — removed from the page. Code search of avelino/awesome-go
- *    found no procscope entry. Add a link only if you have the listing.
- * 7. debian-parrot — removed as affiliations. procscope has in-repo Debian
- *    packaging files. docs/packaging.md treats Parrot and Kali as later
- *    outreach, not as distros that already ship it.
- * 8. cv-file — public/Mutasem_Kharma_CV.docx. The file still uses older,
- *    stronger wording (Awesome Go, a fraud-detection platform, offensive
- *    tooling). This page is the newer wording. Update the file to match.
- * 9. fraud-platform — the CV profile mentions an AI fraud-detection platform
- *    that is not in this repo or the project list. Name it or drop it.
- * 10. linkedin-url — profiles.linkedin. identity.json used to also carry
- *     https://www.linkedin.com/in/mutasem-kharma/ . This page keeps the
- *     longer URL the site already published.
- * 11. phone — the CV lists +962 79 230 7369. It is not on this page.
- *     Add it to the contact list if you want it public.
- * 12. profile-urls — Instagram, TikTok, Mostaql, and Khamsat are linked from
- *     the names you use. Confirm each URL opens your profile. X
- *     @Mutasem_tech resolved to your name. twitter.com/mutasem_mk4 did not,
- *     and that link was removed.
- * 13. gspy-email — the gspy BlackArch PKGBUILD lists mutasem@gspy.dev.
- *     This page publishes kharma.mutasem@gmail.com only.
+ * Remaining TODOs:
+ * - crown-prince-caption (photos[0]): the resume does not say what
+ *   this photo is. The caption stays a description of the picture.
+ * - zain-caption (photos[1]): the resume does not name the event.
+ *   The other person is not named.
+ * - reva-live-url: the resume does not list Reva or a live URL.
+ *   GitHub only, until he supplies a URL.
+ * - gspy-email: the BlackArch PKGBUILD lists mutasem@gspy.dev.
+ *   The resume does not. It is not published here.
+ *
+ * Phone number from the resume stays off this page.
+ * Instagram, TikTok, Mostaql, and Khamsat are not linked; they were
+ * not verified. Debian and Parrot are not on the resume and are not
+ * mentioned. The old volunteer line is gone because the resume does
+ * not name that organization.
  */
 
 export const profiles = {
   email: 'kharma.mutasem@gmail.com',
   github: 'https://github.com/Mutasem-mk4',
-  // TODO(mutasem): linkedin-url — confirm this is the profile you want public.
-  linkedin: 'https://www.linkedin.com/in/mutasem-kharma-668499289/',
+  linkedin: 'https://www.linkedin.com/in/mutasem-kharma',
   x: 'https://x.com/Mutasem_tech',
-  // TODO(mutasem): profile-urls — confirm Instagram, TikTok, Mostaql, Khamsat.
-  instagram: 'https://www.instagram.com/mutasem.tech/',
   youtube: 'https://www.youtube.com/@Mutasem-tech',
-  tiktok: 'https://www.tiktok.com/@mutasem.tech',
-  mostaql: 'https://mostaql.com/u/mutasem_kharma',
-  khamsat: 'https://khamsat.com/user/mutasem_kharma',
-  // TODO(mutasem): cv-file — rewrite the docx so it matches this page.
-  cv: '/Mutasem_Kharma_CV.docx',
+  cv: '/Mutasem_Kharma_Resume.pdf',
 } as const
 
+const awesomeGo = 'https://github.com/avelino/awesome-go#security'
+
 export const projects = [
+  {
+    id: 'hisn-ot',
+    title: 'HISN-OT',
+    description:
+      'September 2026. A Python and LangGraph prototype for API automation and a safety gate. It calls Nokia and CAMARA telecom sandbox APIs, and it writes logs and test reports so a run can be audited.',
+    links: [
+      {
+        label: 'GitHub',
+        href: 'https://github.com/Mutasem-mk4/hisn-ot-prototype',
+      },
+    ],
+  },
+  {
+    id: 'sentinelaegis',
+    title: 'SentinelAegis',
+    description:
+      'May 2026. An event-driven multi-agent platform for fraud detection. It moves data through REST and JSON, uses server-sent events, and flags anomalies in that pipeline.',
+    links: [
+      {
+        label: 'GitHub',
+        href: 'https://github.com/Mutasem-mk4/sentinelAegis',
+      },
+    ],
+  },
+  {
+    id: 'procscope',
+    title: 'procscope',
+    description:
+      'March to April 2026. strace is a blunt way to see what one Linux process is doing. procscope follows a command you start, or a process that is already running, and records process, file, network, and privilege events with eBPF. It can write those events out as a report. BlackArch packages it, and Awesome Go lists it. The repository says the trace has overhead and can miss events. Written in Go and C.',
+    links: [
+      { label: 'GitHub', href: 'https://github.com/Mutasem-mk4/procscope' },
+      {
+        label: 'Try it in the browser',
+        href: 'https://killercoda.com/mutasem04/scenario/procscope-scenario',
+      },
+      {
+        label: 'BlackArch package',
+        href: 'https://github.com/BlackArch/blackarch/blob/master/packages/procscope/PKGBUILD',
+      },
+      { label: 'Awesome Go', href: awesomeGo },
+    ],
+  },
+  {
+    id: 'gspy',
+    title: 'gspy',
+    description:
+      'On a Go program, strace shows a thread, not the goroutine that made the call. gspy attaches to a running Go process and matches syscall events to goroutine ids, in a terminal view or as JSON lines. BlackArch packages it, and Awesome Go lists it. The README says the trace has overhead. Written in Go, using eBPF.',
+    // TODO(mutasem): gspy-email — do not publish mutasem@gspy.dev unless you add it to the resume.
+    links: [
+      { label: 'GitHub', href: 'https://github.com/Mutasem-mk4/gspy' },
+      {
+        label: 'BlackArch package',
+        href: 'https://github.com/BlackArch/blackarch/blob/master/packages/gspy/PKGBUILD',
+      },
+      { label: 'Awesome Go', href: awesomeGo },
+    ],
+  },
   {
     id: 'cne-family',
     title: 'CNE Family',
@@ -69,39 +109,9 @@ export const projects = [
     title: 'Reva Chalets',
     description:
       'A booking site for chalets in Jordan, with English and Arabic pages. Next.js and Tailwind for the interface, Prisma and PostgreSQL for the data. The repository also uses Framer Motion, GSAP, and the Gemini API.',
-    // TODO(mutasem): reva-live-url — add a live link if the site is deployed.
+    // TODO(mutasem): reva-live-url — the resume has no live URL. Add one only if you publish it.
     links: [
       { label: 'GitHub', href: 'https://github.com/Mutasem-mk4/reva-chalets4' },
-    ],
-  },
-  {
-    id: 'procscope',
-    title: 'procscope',
-    description:
-      'strace is a blunt way to see what one Linux process is doing. procscope follows a command you start, or a process that is already running, and records process, file, network, and privilege events with eBPF. It can write those events out as a report. BlackArch packages it. The repository says the trace has overhead and can miss events, and it includes files for building a Debian package. Written in Go and C.',
-    links: [
-      { label: 'GitHub', href: 'https://github.com/Mutasem-mk4/procscope' },
-      {
-        label: 'Try it in the browser',
-        href: 'https://killercoda.com/mutasem04/scenario/procscope-scenario',
-      },
-      {
-        label: 'BlackArch package',
-        href: 'https://github.com/BlackArch/blackarch/blob/master/packages/procscope/PKGBUILD',
-      },
-    ],
-  },
-  {
-    id: 'gspy',
-    title: 'gspy',
-    description:
-      'On a Go program, strace shows a thread, not the goroutine that made the call. gspy attaches to a running Go process and matches syscall events to goroutine ids, in a terminal view or as JSON lines. BlackArch packages it. The README says the trace has overhead. Written in Go, using eBPF.',
-    links: [
-      { label: 'GitHub', href: 'https://github.com/Mutasem-mk4/gspy' },
-      {
-        label: 'BlackArch package',
-        href: 'https://github.com/BlackArch/blackarch/blob/master/packages/gspy/PKGBUILD',
-      },
     ],
   },
   {
@@ -158,32 +168,30 @@ export const study = [
     when: 'Expected 2027',
     title: 'BSc, Computer Engineering',
     detail:
-      'Al-Balqa Applied University, fourth year. The senior project is in the design phase: autonomous multi-agent systems.',
+      'Al-Balqa Applied University, senior year.',
   },
   {
-    when: 'August 2026',
+    when: 'Jul–Aug 2026',
     title: '42 Amman, Piscine',
     detail:
-      'The intensive programming month: C, memory, and algorithms, reviewed by other students.',
+      'Intensive C bootcamp. Peer-to-peer algorithmic problem-solving and C, under time pressure.',
   },
 ] as const
 
 export const elsewhere = [
   {
-    // TODO(mutasem): microsoft-hackathon — add the year and what you built.
     title: 'Microsoft Hackathon',
-    detail: 'First place.',
+    detail:
+      'August 2026, first place. Built and pitched an end-to-end technical system.',
   },
   {
-    title: 'Thinking Oasis, Little Innovators Lab',
+    title: 'GDG On Campus Challenge',
     detail:
-      '2025. Mentored younger students in workshops on thinking a problem through and building a project.',
+      'May 2026, third place. Built an autonomous multi-agent platform.',
   },
   {
-    // TODO(mutasem): volunteer-org — name the team if you want it on the page.
-    title: 'Volunteer',
-    detail:
-      'Documentation for a project team, and Python sessions I designed and taught.',
+    title: 'IEEE',
+    detail: 'Public relations team member.',
   },
 ] as const
 
@@ -193,15 +201,15 @@ export const photos = [
     width: 1024,
     height: 682,
     alt: 'Mutasem Kharma sitting at a laptop in a room with Crown Prince Foundation signage on the wall.',
-    // TODO(mutasem): crown-prince-caption — say what you were doing there.
-    caption: 'At a laptop in a Crown Prince Foundation room in Amman.',
+    // TODO(mutasem): crown-prince-caption — resume does not describe this photo.
+    caption: 'In a room with Crown Prince Foundation signage.',
   },
   {
     src: '/moatasem-khorma-zinc-zain-event.jpg',
     width: 1024,
     height: 682,
     alt: 'Mutasem Kharma standing next to another person, both holding cups, in front of a Zain Esports sign.',
-    // TODO(mutasem): zain-caption — add the event name if you want it. The other person is not named.
-    caption: 'At a Zain Esports gathering.',
+    // TODO(mutasem): zain-caption — resume does not name this event. The other person is not named.
+    caption: 'In front of a Zain Esports sign.',
   },
 ] as const

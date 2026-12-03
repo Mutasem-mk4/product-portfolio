@@ -7,8 +7,8 @@ export function Work() {
       <div className="mx-auto max-w-5xl px-6 py-20 md:py-28">
         <h2 className="text-3xl font-medium tracking-tight">Selected work</h2>
         <p className="mt-5 max-w-2xl text-[1.0625rem] leading-7 text-muted-foreground">
-          Eight public repositories. The note on each one says what it does
-          and what it is written in.
+          The first three are on my current resume. The rest are other
+          public repositories.
         </p>
 
         <div className="mt-12 border-t border-border">

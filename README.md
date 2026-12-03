@@ -4,7 +4,7 @@ Personal site for [Mutasem Kharma (معتصم خرما)](https://github.com/Muta
 
 Published at [mutasem.tech](https://mutasem.tech).
 
-The page lists public repositories, study, freelance profiles, and mutasem.tech (lessons on using AI to study). Project notes stay close to what each repository actually contains.
+The page lists study, awards, and public projects. Notes for the resume projects follow the resume. Notes for the other repositories follow those repositories.
 
 ## Stack
 

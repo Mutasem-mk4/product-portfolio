@@ -3,60 +3,37 @@
     "name": "Mutasem Kharma",
     "alternateName": "معتصم خرما",
     "location": "Amman, Jordan",
-    "role": "Computer engineering student",
-    "bio": "Computer engineering student in Amman. Builds software, takes freelance work, and teaches students how to use AI for studying at mutasem.tech.",
+    "role": "Computer Engineering student",
+    "bio": "Computer engineering student in Amman building AI agents and automation. Senior year at Al-Balqa Applied University, expected graduation 2027.",
     "links": {
       "portfolio": "https://mutasem.tech/",
       "github": "https://github.com/Mutasem-mk4",
-      "linkedin": "https://www.linkedin.com/in/mutasem-kharma-668499289/",
+      "linkedin": "https://www.linkedin.com/in/mutasem-kharma",
       "x": "https://x.com/Mutasem_tech",
-      "instagram": "https://www.instagram.com/mutasem.tech/",
       "youtube": "https://www.youtube.com/@Mutasem-tech",
-      "tiktok": "https://www.tiktok.com/@mutasem.tech",
-      "mostaql": "https://mostaql.com/u/mutasem_kharma",
-      "khamsat": "https://khamsat.com/user/mutasem_kharma"
+      "resume": "https://mutasem.tech/Mutasem_Kharma_Resume.pdf"
     }
   },
   "projects": [
     {
-      "name": "CNE Family",
-      "description": "Site for computer and network engineering students at Al-Balqa Applied University. JavaScript and Vite.",
-      "url": "https://github.com/Mutasem-mk4/cne-family-official"
+      "name": "HISN-OT",
+      "description": "September 2026. Python and LangGraph prototype for API automation and a safety gate, using Nokia and CAMARA telecom sandbox APIs, with logs and test reports.",
+      "url": "https://github.com/Mutasem-mk4/hisn-ot-prototype"
     },
     {
-      "name": "Reva Chalets",
-      "description": "Booking site for chalets in Jordan. Next.js, Tailwind, Prisma, PostgreSQL.",
-      "url": "https://github.com/Mutasem-mk4/reva-chalets4"
+      "name": "SentinelAegis",
+      "description": "May 2026. Event-driven multi-agent fraud-detection platform using REST, JSON, and server-sent events.",
+      "url": "https://github.com/Mutasem-mk4/sentinelAegis"
     },
     {
       "name": "procscope",
-      "description": "eBPF tracer for one Linux process or command. Go and C. Packaged in BlackArch.",
+      "description": "eBPF tracer for one Linux process or command. Go and C. Packaged in BlackArch and listed in Awesome Go.",
       "url": "https://github.com/Mutasem-mk4/procscope"
     },
     {
       "name": "gspy",
-      "description": "Attaches to a running Go process and matches syscalls to goroutine ids. Packaged in BlackArch.",
+      "description": "Attaches to a running Go process and matches syscalls to goroutine ids. Packaged in BlackArch and listed in Awesome Go.",
       "url": "https://github.com/Mutasem-mk4/gspy"
-    },
-    {
-      "name": "Vex",
-      "description": "Go tool that checks whether one user's API token can act on another user's object.",
-      "url": "https://github.com/Mutasem-mk4/Vex"
-    },
-    {
-      "name": "Aegis",
-      "description": "FastAPI proxy that masks personal data and classifies prompts before they reach an LLM provider.",
-      "url": "https://github.com/Mutasem-mk4/aegis-llm-firewall"
-    },
-    {
-      "name": "Kharma Sentinel",
-      "description": "Local connection view with MaxMind, VirusTotal lookups, and a SQLite log. Python and Flask.",
-      "url": "https://github.com/Mutasem-mk4/kharma-network-radar"
-    },
-    {
-      "name": "Aura",
-      "description": "Python project for scripted website testing, with Docker files and report output.",
-      "url": "https://github.com/Mutasem-mk4/aura-framework"
     }
   ]
 }

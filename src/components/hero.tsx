@@ -19,13 +19,12 @@ export function Hero() {
             </span>
           </p>
           <p className="mt-8 text-xl leading-relaxed">
-            Computer engineering student in Amman. I build software, take
-            freelance work, and teach students how to use AI for studying.
+            Computer Engineering student · AI agents & automation
           </p>
           <p className="mt-5 text-[1.0625rem] leading-7 text-muted-foreground">
-            Fourth year at Al-Balqa Applied University, graduating in 2027.
-            The code is on GitHub. Client work is on Mostaql and Khamsat. The
-            lessons are mutasem.tech.
+            Senior year at Al-Balqa Applied University, graduating in 2027.
+            I build autonomous AI agents and Python workflow automation, and
+            I publish the code on GitHub.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
             <a
