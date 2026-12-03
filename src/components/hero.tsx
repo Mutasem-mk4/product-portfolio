@@ -3,41 +3,40 @@ import { profiles } from '@/data/site'
 
 export function Hero() {
   return (
-    <section className="mx-auto max-w-5xl px-6 pt-16 pb-20 md:pt-24 md:pb-28">
-      <div className="grid items-start gap-12 md:grid-cols-[minmax(0,1fr)_280px] md:gap-16">
-        <div className="max-w-xl">
-          <h1 className="text-[clamp(2.6rem,7vw,4.25rem)] font-medium leading-[1.08] tracking-[-0.025em]">
+    <section className="mx-auto max-w-5xl px-5 pt-12 pb-16 sm:px-6 md:pt-20 md:pb-24">
+      <div className="grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_240px] md:gap-16">
+        <div>
+          <h1 className="text-[clamp(2.5rem,8vw,4rem)] font-medium leading-[1.05] tracking-[-0.03em]">
             Mutasem Kharma
           </h1>
-          <p className="mt-3">
+          <p className="mt-2">
             <span
               lang="ar"
               dir="rtl"
-              className="font-ar inline-block text-2xl text-muted-foreground"
+              className="font-ar inline-block text-xl text-muted-foreground"
             >
               معتصم خرما
             </span>
           </p>
-          <p className="mt-8 text-xl leading-relaxed">
-            Computer Engineering student · AI agents & automation
+          <p className="mt-6 max-w-xl text-xl leading-snug text-foreground md:text-2xl">
+            Computer Engineering student building AI agents & automation
           </p>
-          <p className="mt-5 text-[1.0625rem] leading-7 text-muted-foreground">
-            Senior year at Al-Balqa Applied University, graduating in 2027.
-            I build autonomous AI agents and Python workflow automation, and
-            I publish the code on GitHub.
+          <p className="mt-3 text-sm text-muted-foreground">
+            Amman · Graduating 2027
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <a
               href="#work"
-              className="inline-flex min-h-11 items-center bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-[#E8901E]"
+              className="inline-flex min-h-12 items-center justify-center bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors duration-200 hover:bg-[#E8901E]"
             >
-              See the work
+              View work
             </a>
             <a
-              href={`mailto:${profiles.email}`}
-              className="text-sm underline decoration-[#E0A44A] decoration-1 underline-offset-4 hover:decoration-2"
+              href={profiles.cv}
+              download
+              className="inline-flex min-h-12 items-center justify-center border border-border px-5 text-sm font-medium transition-colors duration-200 hover:border-[#E0A44A]"
             >
-              {profiles.email}
+              Download CV
             </a>
           </div>
         </div>
@@ -49,8 +48,8 @@ export function Hero() {
             width={602}
             height={536}
             preload
-            sizes="(min-width: 768px) 280px, 70vw"
-            className="h-auto w-[min(100%,280px)] rounded-md"
+            sizes="(min-width: 768px) 240px, 200px"
+            className="h-auto w-[200px] rounded-md md:w-[240px]"
           />
         </figure>
       </div>

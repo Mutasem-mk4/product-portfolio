@@ -1,4 +1,5 @@
 import { About } from '@/components/about'
+import { Awards } from '@/components/awards'
 import { Contact } from '@/components/contact'
 import { Hero } from '@/components/hero'
 import { Nav } from '@/components/nav'
@@ -18,13 +19,14 @@ export default function Home() {
       <Nav />
       <main id="content">
         <Hero />
-        <About />
         <Work />
+        <Awards />
+        <About />
         <Photos />
         <Contact />
       </main>
       <footer className="border-t border-border">
-        <div className="mx-auto flex max-w-5xl flex-col gap-3 px-6 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <div className="mx-auto flex max-w-5xl flex-col gap-3 px-5 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>
             © 2026 Mutasem Kharma
             <span lang="ar" dir="rtl" className="font-ar ms-2">

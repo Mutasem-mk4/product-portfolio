@@ -3,9 +3,9 @@
 import { useEffect, useState } from 'react'
 
 const links = [
-  { label: 'About', href: '#about' },
   { label: 'Work', href: '#work' },
-  { label: 'Photos', href: '#photos' },
+  { label: 'Awards', href: '#awards' },
+  { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ]
 
@@ -23,7 +23,7 @@ export function Nav() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background">
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-6">
+      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-5 sm:px-6">
         <a href="#top" className="text-sm font-medium tracking-tight">
           Mutasem Kharma
         </a>

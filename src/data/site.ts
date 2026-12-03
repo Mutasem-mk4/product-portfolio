@@ -163,6 +163,53 @@ export const projects = [
   },
 ] as const
 
+/**
+ * Card presentation only. Every sentence is the existing project
+ * description with the date moved to `date`. No new claims.
+ */
+export const featuredCards = [
+  {
+    id: 'hisn-ot',
+    date: 'September 2026',
+    summary:
+      'A Python and LangGraph prototype for API automation and a safety gate. It calls Nokia and CAMARA telecom sandbox APIs, and it writes logs and test reports so a run can be audited.',
+    note: '',
+    stack: ['Python', 'LangGraph'],
+    figure: ['API call', 'LangGraph', 'safety gate', 'log · test report'],
+    layout: 'flow',
+  },
+  {
+    id: 'sentinelaegis',
+    date: 'May 2026',
+    summary:
+      'An event-driven multi-agent platform for fraud detection. It moves data through REST and JSON, uses server-sent events, and flags anomalies in that pipeline.',
+    note: '',
+    stack: ['REST', 'JSON', 'SSE'],
+    figure: ['event', 'agents', 'REST · JSON · SSE', 'anomaly flag'],
+    layout: 'flow',
+  },
+  {
+    id: 'procscope',
+    date: 'March to April 2026',
+    summary:
+      'Follows a command you start, or a process that is already running, and records process, file, network, and privilege events with eBPF. It can write those events out as a report.',
+    note: 'The repository says the trace has overhead and can miss events.',
+    stack: ['Go', 'C', 'eBPF'],
+    figure: ['process', 'file', 'network', 'privilege'],
+    layout: 'grid',
+  },
+  {
+    id: 'gspy',
+    date: '',
+    summary:
+      'Attaches to a running Go process and matches syscall events to goroutine ids, in a terminal view or as JSON lines.',
+    note: 'The README says the trace has overhead.',
+    stack: ['Go', 'eBPF'],
+    figure: ['syscall', 'goroutine id'],
+    layout: 'flow',
+  },
+] as const
+
 export const study = [
   {
     when: 'Expected 2027',

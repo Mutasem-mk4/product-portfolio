@@ -3,8 +3,8 @@ import { photos } from '@/data/site'
 
 export function Photos() {
   return (
-    <section id="photos" className="scroll-mt-20 border-t border-border">
-      <div className="mx-auto max-w-5xl px-6 py-20 md:py-28">
+    <section id="photos" className="scroll-mt-16 border-t border-border">
+      <div className="mx-auto max-w-5xl px-5 py-16 sm:px-6 md:py-24">
         <h2 className="text-3xl font-medium tracking-tight">Photos</h2>
         <div className="mt-10 grid gap-12 md:grid-cols-2">
           {photos.map((photo) => (

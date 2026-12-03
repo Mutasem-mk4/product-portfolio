@@ -11,8 +11,8 @@ const links = [
 
 export function Contact() {
   return (
-    <section id="contact" className="scroll-mt-20 border-t border-border">
-      <div className="mx-auto max-w-5xl px-6 py-20 md:py-28">
+    <section id="contact" className="scroll-mt-16 border-t border-border">
+      <div className="mx-auto max-w-5xl px-5 py-16 sm:px-6 md:py-24">
         <h2 className="text-3xl font-medium tracking-tight">Contact</h2>
         <p className="mt-5 max-w-2xl text-[1.0625rem] leading-7 text-muted-foreground">
           Email is the best way to reach me.
