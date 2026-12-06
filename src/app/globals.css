@@ -327,7 +327,7 @@ html.lenis {
   border-radius: 999px;
   padding: 0.2rem 0.65rem;
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #f3dcb4;
@@ -404,7 +404,7 @@ html.lenis {
 
 .pill-link {
   display: inline-flex;
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   align-items: center;
   border: 1px solid rgb(58 54 47 / 0.9);
   border-radius: 999px;
@@ -432,6 +432,13 @@ html.lenis {
   margin-left: -11px;
   border: 1px solid rgb(243 239 230 / 0.3);
   border-radius: 999px;
+}
+
+/* On phones the hero buttons sit at the bottom of the screen. */
+@media (max-width: 767px) {
+  .scroll-cue {
+    display: none;
+  }
 }
 
 .scroll-cue span {

@@ -45,9 +45,10 @@ const items: {
 
 export function Awards() {
   return (
-    <section id="awards" className="section">
+    <section id="awards" className="section" aria-labelledby="awards-title">
       <div className="container-page">
         <SectionHeader
+          id="awards-title"
           index="02"
           label="Recognition"
           title="Awards and recognition"

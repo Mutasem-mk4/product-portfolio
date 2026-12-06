@@ -186,7 +186,7 @@ export function Core({
   })
 
   return (
-    <group ref={root} position={position} scale={mobile ? 0.82 : 1}>
+    <group ref={root} position={position} scale={mobile ? 0.7 : 1}>
       <mesh position={[0, 0, -1.6]}>
         <planeGeometry args={[6, 6]} />
         <meshBasicMaterial

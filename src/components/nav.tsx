@@ -71,6 +71,7 @@ export function Nav() {
             className="nav-link"
           >
             GitHub
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </nav>
 
@@ -110,6 +111,7 @@ export function Nav() {
             onClick={() => setOpen(false)}
           >
             GitHub
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </nav>
       ) : null}

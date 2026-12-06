@@ -23,7 +23,7 @@ export default function Home() {
       <MotionProvider />
       <RevealObserver />
       <Nav />
-      <main id="content" className="relative z-10">
+      <main id="content" tabIndex={-1} className="relative z-10 outline-none">
         <Hero />
         <Work />
         <Awards />
@@ -44,9 +44,10 @@ export default function Home() {
               href={profiles.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="underline decoration-[#E0A44A] underline-offset-4"
+              className="py-1.5 underline decoration-[#E0A44A] underline-offset-4"
             >
               GitHub
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </p>
         </div>

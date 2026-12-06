@@ -8,14 +8,14 @@ const proof = [
 
 export function Hero() {
   return (
-    <section className="container-page relative flex min-h-[calc(100svh-3.5rem)] flex-col justify-end pt-[33svh] pb-16 md:justify-center md:pt-16 md:pb-24">
+    <section className="container-page relative flex min-h-[calc(100svh-3.5rem)] flex-col justify-end pt-[22svh] pb-10 md:justify-center md:pt-16 md:pb-24">
       <div className="relative max-w-xl" data-hero-content>
         <p className="hero-kicker" data-reveal>
           Amman · Graduating 2027
         </p>
         <h1 className="hero-title" data-split>
-          Mutasem
-          <br />
+          {/* The space keeps "Mutasem Kharma" two words for screen readers. */}
+          Mutasem <br />
           Kharma
         </h1>
         <p className="mt-3" data-reveal>

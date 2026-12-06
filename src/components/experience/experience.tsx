@@ -22,7 +22,7 @@ const BACKGROUND = '#0e0d0b'
 function makeLayout(mobile: boolean) {
   return {
     mobile,
-    core: new THREE.Vector3(mobile ? 0 : 2.5, mobile ? 3.1 : 0, 0),
+    core: new THREE.Vector3(mobile ? 0 : 2.5, mobile ? 3.9 : 0, 0),
     camera: new THREE.Vector3(0, 0, mobile ? 10.5 : 9),
     lookY: mobile ? 0.6 : 0,
     fov: mobile ? 55 : 38,

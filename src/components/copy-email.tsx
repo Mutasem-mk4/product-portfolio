@@ -4,11 +4,13 @@ import { useState } from 'react'
 
 export function CopyEmail({ email }: { email: string }) {
   const [label, setLabel] = useState('Copy email')
+  const [status, setStatus] = useState('')
 
   async function onCopy() {
     try {
       await navigator.clipboard.writeText(email)
       setLabel('Copied')
+      setStatus('Email copied')
     } catch {
       const field = document.createElement('textarea')
       field.value = email
@@ -20,18 +22,23 @@ export function CopyEmail({ email }: { email: string }) {
       const ok = document.execCommand('copy')
       field.remove()
       setLabel(ok ? 'Copied' : 'Could not copy')
+      setStatus(ok ? 'Email copied' : 'Could not copy the email')
     }
-    window.setTimeout(() => setLabel('Copy email'), 2000)
+    window.setTimeout(() => {
+      setLabel('Copy email')
+      setStatus('')
+    }, 2000)
   }
 
   return (
-    <button
-      type="button"
-      onClick={onCopy}
-      className="btn btn-ghost"
-      aria-live="polite"
-    >
-      {label}
-    </button>
+    <>
+      <button type="button" onClick={onCopy} className="btn btn-ghost">
+        {label}
+      </button>
+      {/* Read out by screen readers; the button text is only visual. */}
+      <span role="status" className="sr-only">
+        {status}
+      </span>
+    </>
   )
 }

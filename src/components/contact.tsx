@@ -10,7 +10,11 @@ const links = [
 
 export function Contact() {
   return (
-    <section id="contact" className="section md:min-h-[85svh]">
+    <section
+      id="contact"
+      className="section md:min-h-[85svh]"
+      aria-labelledby="contact-title"
+    >
       <div className="container-page">
         <div className="max-w-xl">
           <p className="section-kicker" data-reveal>
@@ -18,7 +22,7 @@ export function Contact() {
             <span aria-hidden="true" className="section-kicker-rule" />
             <span>Contact</span>
           </p>
-          <h2 className="contact-title" data-split>
+          <h2 id="contact-title" className="contact-title" data-split>
             Let&rsquo;s build something.
           </h2>
           <p className="section-lead" data-reveal>
@@ -42,6 +46,7 @@ export function Contact() {
                   className="pill-link"
                 >
                   {link.label}
+                  <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </li>
             ))}

@@ -5,11 +5,14 @@ import type { ReactNode } from 'react'
  * the title, and one line that says what the section holds.
  */
 export function SectionHeader({
+  id,
   index,
   label,
   title,
   lead,
 }: {
+  /** Id for the title, so the section can name itself after it. */
+  id: string
   index: string
   label: string
   title: ReactNode
@@ -22,7 +25,7 @@ export function SectionHeader({
         <span aria-hidden="true" className="section-kicker-rule" />
         <span>{label}</span>
       </p>
-      <h2 className="section-title" data-split>
+      <h2 id={id} className="section-title" data-split>
         {title}
       </h2>
       {lead ? (

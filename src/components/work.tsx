@@ -18,9 +18,10 @@ export function Work() {
   const others = projects.filter((project) => !featuredIds.has(project.id))
 
   return (
-    <section id="work" className="section">
+    <section id="work" className="section" aria-labelledby="work-title">
       <div className="container-page">
         <SectionHeader
+          id="work-title"
           index="01"
           label="Work"
           title="Selected work"
@@ -60,12 +61,15 @@ export function Work() {
               >
                 {project.figure.map((step, i) => (
                   <li key={step} className="flex items-center gap-1.5">
-                    {i > 0 && project.layout !== 'grid' ? (
+                    <span className="flow-step">{step}</span>
+                    {/* The arrow trails its step, so a wrapped line never
+                        starts with one. */}
+                    {i < project.figure.length - 1 &&
+                    project.layout !== 'grid' ? (
                       <span aria-hidden="true" className="text-primary/70">
                         →
                       </span>
                     ) : null}
-                    <span className="flow-step">{step}</span>
                   </li>
                 ))}
               </ul>

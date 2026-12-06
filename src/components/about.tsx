@@ -45,11 +45,16 @@ export function About() {
   const ieee = elsewhere.find((item) => item.title === 'IEEE')
 
   return (
-    <section id="about" className="section">
+    <section id="about" className="section" aria-labelledby="about-title">
       <div className="container-page">
         <div className="grid items-start gap-12 md:grid-cols-[minmax(0,1fr)_280px] md:gap-16">
           <div>
-            <SectionHeader index="03" label="About" title="About me" />
+            <SectionHeader
+              id="about-title"
+              index="03"
+              label="About"
+              title="About me"
+            />
             <div
               className="mt-8 max-w-2xl space-y-5 text-lg leading-8 text-foreground/85"
               data-reveal
