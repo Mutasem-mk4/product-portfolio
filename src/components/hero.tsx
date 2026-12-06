@@ -9,7 +9,7 @@ const proof = [
 export function Hero() {
   return (
     <section className="container-page relative flex min-h-[calc(100svh-3.5rem)] flex-col justify-end pt-[33svh] pb-16 md:justify-center md:pt-16 md:pb-24">
-      <div className="relative max-w-xl">
+      <div className="relative max-w-xl" data-hero-content>
         <p className="hero-kicker" data-reveal>
           Amman · Graduating 2027
         </p>

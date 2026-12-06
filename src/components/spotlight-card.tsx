@@ -10,11 +10,14 @@ export function SpotlightCard({
   id,
   className = '',
   style,
+  parallax,
   children,
 }: {
   id?: string
   className?: string
   style?: CSSProperties
+  /** Pixels the card drifts against the scroll, on wide screens. */
+  parallax?: number
   children: ReactNode
 }) {
   const ref = useRef<HTMLElement>(null)
@@ -36,6 +39,7 @@ export function SpotlightCard({
       style={style}
       onPointerMove={onMove}
       data-reveal
+      data-parallax={parallax}
     >
       {children}
     </article>

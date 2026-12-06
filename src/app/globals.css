@@ -217,6 +217,12 @@ html.lenis {
   flex: 1;
   height: 1px;
   background: rgb(224 164 74 / 0.35);
+  transform-origin: left center;
+}
+
+/* Set by the scroll timeline in motion-provider; 0 without it. */
+[data-parallax] {
+  translate: 0 var(--py, 0px);
 }
 
 .section-title {

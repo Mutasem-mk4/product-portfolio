@@ -116,14 +116,17 @@ export function About() {
                 style={{ '--reveal-delay': `${index * 80}ms` } as CSSProperties}
                 data-reveal
               >
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  width={photo.width}
-                  height={photo.height}
-                  sizes="(min-width: 768px) 40vw, 100vw"
-                  className="aspect-[3/2] h-auto w-full object-cover"
-                />
+                <div className="overflow-hidden">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    width={photo.width}
+                    height={photo.height}
+                    sizes="(min-width: 768px) 40vw, 100vw"
+                    className="aspect-[3/2] h-auto w-full object-cover"
+                    data-parallax-img
+                  />
+                </div>
                 <figcaption className="px-5 py-4 text-sm leading-6 text-muted-foreground">
                   {photo.caption}
                 </figcaption>

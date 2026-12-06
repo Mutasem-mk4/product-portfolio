@@ -34,6 +34,8 @@ export function Work() {
               id={project.id}
               className="flex flex-col p-6 md:p-7"
               style={{ '--reveal-delay': `${index * 80}ms` } as CSSProperties}
+              // The right column drifts a little slower than the left.
+              parallax={index % 2 === 1 ? 56 : undefined}
             >
               <div className="flex items-baseline justify-between gap-4">
                 <h3 className="text-xl font-semibold tracking-tight">
