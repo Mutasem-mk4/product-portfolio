@@ -3,14 +3,42 @@ import Image from 'next/image'
 import { SectionHeader } from '@/components/section-header'
 import { elsewhere, photos, study } from '@/data/site'
 
+// The groups and items follow the resume's Technical Skills section.
 const skills = [
   { group: 'Languages', items: ['Python', 'Go', 'C', 'Bash', 'SQL'] },
   {
-    group: 'AI',
-    items: ['LangGraph', 'Multi-agent workflows', 'LLM orchestration'],
+    group: 'AI & automation',
+    items: [
+      'Multi-agent systems',
+      'LangGraph',
+      'LLM orchestration',
+      'Event-driven pipelines',
+    ],
   },
-  { group: 'Integration', items: ['REST APIs', 'Webhooks'] },
-  { group: 'Tooling', items: ['Linux', 'Git', 'GitHub', 'CI/CD'] },
+  {
+    group: 'APIs & integration',
+    items: ['REST APIs', 'JSON', 'Webhooks', 'Server-Sent Events'],
+  },
+  {
+    group: 'Systems & DevOps',
+    items: [
+      'Linux administration',
+      'eBPF',
+      'Monitoring and logging',
+      'Automated testing',
+      'Git',
+      'CI/CD',
+    ],
+  },
+  {
+    group: 'Security & networking',
+    items: [
+      'Security fundamentals',
+      'Threat mitigation',
+      'TCP/IP',
+      'Routing and switching',
+    ],
+  },
 ]
 
 export function About() {
@@ -36,6 +64,10 @@ export function About() {
                 The open-source work is Linux tooling in Go. procscope and gspy
                 are packaged in BlackArch and listed in Awesome Go.
               </p>
+              <p>
+                I completed Security+ training and I am training for CCNA. I
+                care most about systems that are secure and reliable.
+              </p>
             </div>
           </div>
 
@@ -53,7 +85,7 @@ export function About() {
 
         <div className="mt-16 grid gap-5 md:grid-cols-3">
           <div className="surface p-6" data-reveal>
-            <h3 className="card-label">Study</h3>
+            <h3 className="card-label">Study & training</h3>
             <ol className="mt-5 space-y-6">
               {study.map((item) => (
                 <li key={item.title} className="timeline-item">

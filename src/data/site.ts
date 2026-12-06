@@ -214,14 +214,23 @@ export const study = [
   {
     when: 'Expected 2027',
     title: 'BSc, Computer Engineering',
-    detail:
-      'Al-Balqa Applied University, senior year.',
+    detail: 'Al-Balqa Applied University, senior year.',
   },
   {
     when: 'Jul–Aug 2026',
     title: '42 Amman, Piscine',
     detail:
       'Intensive C bootcamp. Peer-to-peer algorithmic problem-solving and C, under time pressure.',
+  },
+  {
+    when: 'In progress',
+    title: 'CCNA training',
+    detail: 'Cisco Certified Network Associate track.',
+  },
+  {
+    when: 'Nov 2025 – Jan 2026',
+    title: 'Security+ training',
+    detail: 'Pioneers Academy. 30 hours, live online, completed.',
   },
 ] as const
 
@@ -233,8 +242,7 @@ export const elsewhere = [
   },
   {
     title: 'GDG On Campus Challenge',
-    detail:
-      'May 2026, third place. Built an autonomous multi-agent platform.',
+    detail: 'May 2026, third place. Built an autonomous multi-agent platform.',
   },
   {
     title: 'IEEE',

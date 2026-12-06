@@ -31,8 +31,8 @@ export function Hero() {
           className="mt-6 max-w-lg text-xl leading-relaxed text-foreground/90 md:text-[1.375rem]"
           data-reveal
         >
-          Computer Engineering student building AI agents, automation, and Linux
-          tooling with eBPF.
+          Computer Engineering student building AI agents, automation pipelines,
+          and Linux systems tooling, with a focus on security.
         </p>
 
         <ul className="mt-7 flex flex-wrap gap-2" data-reveal>
