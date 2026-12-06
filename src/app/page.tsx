@@ -4,14 +4,16 @@ import { Awards } from '@/components/awards'
 import { Contact } from '@/components/contact'
 import { Hero } from '@/components/hero'
 import { Nav } from '@/components/nav'
-import { Photos } from '@/components/photos'
 import { RevealObserver } from '@/components/reveal-observer'
 import { Work } from '@/components/work'
 import { profiles } from '@/data/site'
 
 export default function Home() {
   return (
-    <div id="top" className="min-h-screen overflow-x-clip bg-background text-foreground">
+    <div
+      id="top"
+      className="min-h-screen overflow-x-clip bg-background text-foreground"
+    >
       <a
         href="#content"
         className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:bg-primary focus:px-3 focus:py-2 focus:text-sm focus:text-primary-foreground"
@@ -26,14 +28,13 @@ export default function Home() {
         <Work />
         <Awards />
         <About />
-        <Photos />
         <Contact />
       </main>
-      <footer className="relative z-10 border-t border-border bg-background/80 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-5xl flex-col gap-3 px-5 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <footer className="relative z-10 border-t border-border/70">
+        <div className="container-page flex flex-col gap-3 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>
             © 2026 Mutasem Kharma
-            <span lang="ar" dir="rtl" className="font-ar ms-2">
+            <span lang="ar" dir="rtl" className="font-ar ml-2">
               معتصم خرما
             </span>
           </p>

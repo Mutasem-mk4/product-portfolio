@@ -1,5 +1,4 @@
 import { CopyEmail } from '@/components/copy-email'
-import { TextLink } from '@/components/text-link'
 import { profiles } from '@/data/site'
 
 const links = [
@@ -11,51 +10,48 @@ const links = [
 
 export function Contact() {
   return (
-    <section id="contact" className="scroll-mt-16 border-t border-border">
-      <div className="mx-auto max-w-5xl px-5 py-24 sm:px-6 md:py-40">
-        <p className="section-kicker" data-reveal>
-          04 · Contact
-        </p>
-        <h2 className="hero-title max-w-3xl" data-split>
-          Let&rsquo;s build something.
-        </h2>
-        <p
-          className="mt-6 max-w-2xl text-[1.0625rem] leading-7 text-muted-foreground"
-          data-reveal
-        >
-          Email is the best way to reach me.
-        </p>
+    <section id="contact" className="section md:min-h-[85svh]">
+      <div className="container-page">
+        <div className="max-w-xl">
+          <p className="section-kicker" data-reveal>
+            <span>04</span>
+            <span aria-hidden="true" className="section-kicker-rule" />
+            <span>Contact</span>
+          </p>
+          <h2 className="contact-title" data-split>
+            Let&rsquo;s build something.
+          </h2>
+          <p className="section-lead" data-reveal>
+            Email is the best way to reach me.
+          </p>
 
-        <div
-          className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4"
-          data-reveal
-        >
-          <a
-            href={`mailto:${profiles.email}`}
-            className="btn-glow inline-flex min-h-12 items-center bg-primary px-5 text-sm font-medium text-primary-foreground hover:bg-[#E8901E]"
-          >
-            {profiles.email}
-          </a>
-          <CopyEmail email={profiles.email} />
-        </div>
+          <div className="mt-8 flex flex-wrap items-center gap-3" data-reveal>
+            <a href={`mailto:${profiles.email}`} className="btn btn-primary">
+              {profiles.email}
+            </a>
+            <CopyEmail email={profiles.email} />
+          </div>
 
-        <ul
-          className="mt-14 flex flex-wrap gap-x-8 gap-y-3 text-sm"
-          data-reveal
-        >
-          {links.map((link) => (
-            <li key={link.href}>
-              <TextLink href={link.href} external>
-                {link.label}
-              </TextLink>
+          <ul className="mt-12 flex flex-wrap gap-2" data-reveal>
+            {links.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="pill-link"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a href={profiles.cv} download className="pill-link">
+                Resume
+              </a>
             </li>
-          ))}
-          <li>
-            <TextLink href={profiles.cv} download>
-              Resume
-            </TextLink>
-          </li>
-        </ul>
+          </ul>
+        </div>
       </div>
     </section>
   )

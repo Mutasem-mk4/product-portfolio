@@ -51,14 +51,14 @@ export function MotionProvider() {
     }
 
     const lenis = new Lenis({
-      lerp: 0.085,
-      wheelMultiplier: 0.9,
+      // Lenis's default glide: smooth, but it never feels like it lags.
+      lerp: 0.1,
       anchors: { offset: -56 },
       autoRaf: false,
     })
     lenis.on('scroll', (l: Lenis) => {
       ScrollTrigger.update()
-      updateFromScroll(l.scroll, l.velocity)
+      updateFromScroll(l.scroll)
     })
     const tick = (time: number) => lenis.raf(time * 1000)
     gsap.ticker.add(tick)
@@ -76,17 +76,16 @@ export function MotionProvider() {
     const headings = gsap.utils.toArray<HTMLElement>('[data-split]')
     for (const el of headings) {
       SplitText.create(el, {
-        type: 'words,chars',
+        type: 'words',
         mask: 'words',
         autoSplit: true,
         onSplit(self) {
-          return gsap.from(self.chars, {
-            yPercent: 115,
-            rotate: 6,
+          return gsap.from(self.words, {
+            yPercent: 100,
             opacity: 0,
-            duration: 1.1,
-            ease: 'expo.out',
-            stagger: 0.022,
+            duration: 0.9,
+            ease: 'power3.out',
+            stagger: 0.06,
             scrollTrigger: { trigger: el, start: 'top 88%', once: true },
           })
         },

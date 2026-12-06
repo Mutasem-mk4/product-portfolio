@@ -1,78 +1,88 @@
+import type { CSSProperties } from 'react'
+import { SectionHeader } from '@/components/section-header'
 import { TextLink } from '@/components/text-link'
 
-const items = [
+const awesomeGo = 'https://github.com/avelino/awesome-go#security'
+const blackarch = 'https://github.com/BlackArch/blackarch/blob/master/packages'
+
+const items: {
+  badge: string
+  when: string
+  title: string
+  detail: string
+  links?: { label: string; href: string }[]
+}[] = [
   {
-    label: 'August 2026',
+    badge: '1st place',
+    when: 'August 2026',
     title: 'Microsoft Hackathon',
-    detail: 'First place. Built and pitched an end-to-end technical system.',
+    detail: 'Built and pitched an end-to-end technical system.',
   },
   {
-    label: 'May 2026',
+    badge: '3rd place',
+    when: 'May 2026',
     title: 'GDG On Campus Challenge',
-    detail: 'Third place. Built an autonomous multi-agent platform.',
+    detail: 'Built an autonomous multi-agent platform.',
+  },
+  {
+    badge: 'Packaged',
+    when: 'BlackArch Linux',
+    title: 'BlackArch',
+    detail: 'procscope and gspy are packaged in BlackArch.',
+    links: [
+      { label: 'procscope', href: `${blackarch}/procscope/PKGBUILD` },
+      { label: 'gspy', href: `${blackarch}/gspy/PKGBUILD` },
+    ],
+  },
+  {
+    badge: 'Listed',
+    when: 'Security section',
+    title: 'Awesome Go',
+    detail: 'procscope and gspy are listed in Awesome Go.',
+    links: [{ label: 'See the list', href: awesomeGo }],
   },
 ]
 
 export function Awards() {
   return (
-    <section id="awards" className="scroll-mt-16 border-t border-border">
-      <div className="mx-auto max-w-5xl px-5 py-16 sm:px-6 md:py-24">
-        <p className="section-kicker" data-reveal>
-          02 · Recognition
-        </p>
-        <h2 className="section-title" data-split>
-          Awards and recognition
-        </h2>
-        <div className="mt-10 grid gap-px border border-border bg-border sm:grid-cols-2">
-          {items.map((item) => (
+    <section id="awards" className="section">
+      <div className="container-page">
+        <SectionHeader
+          index="02"
+          label="Recognition"
+          title="Awards and recognition"
+          lead="Hackathon placements, and where my open-source tools are listed."
+        />
+
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {items.map((item, index) => (
             <article
               key={item.title}
-              className="award-cell bg-background/90 p-6"
+              className="surface flex flex-col p-6"
+              style={{ '--reveal-delay': `${index * 70}ms` } as CSSProperties}
               data-reveal
             >
-              <p className="text-sm text-muted-foreground">{item.label}</p>
-              <h3 className="mt-2 text-lg font-medium">{item.title}</h3>
-              <p className="mt-2 text-base leading-7 text-muted-foreground">
+              <p className="badge self-start">{item.badge}</p>
+              <h3 className="mt-5 text-lg font-semibold tracking-tight">
+                {item.title}
+              </h3>
+              <p className="mt-1 font-mono text-xs text-muted-foreground">
+                {item.when}
+              </p>
+              <p className="mt-3 text-sm leading-6 text-muted-foreground">
                 {item.detail}
               </p>
+              {item.links ? (
+                <p className="mt-auto flex flex-wrap gap-x-4 gap-y-2 pt-5 text-sm">
+                  {item.links.map((link) => (
+                    <TextLink key={link.href} href={link.href} external>
+                      {link.label}
+                    </TextLink>
+                  ))}
+                </p>
+              ) : null}
             </article>
           ))}
-          <article className="award-cell bg-background/90 p-6" data-reveal>
-            <p className="text-sm text-muted-foreground">Packaged</p>
-            <h3 className="mt-2 text-lg font-medium">BlackArch</h3>
-            <p className="mt-2 text-base leading-7 text-muted-foreground">
-              procscope and gspy are packaged in BlackArch.
-            </p>
-            <p className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-              <TextLink
-                href="https://github.com/BlackArch/blackarch/blob/master/packages/procscope/PKGBUILD"
-                external
-              >
-                procscope
-              </TextLink>
-              <TextLink
-                href="https://github.com/BlackArch/blackarch/blob/master/packages/gspy/PKGBUILD"
-                external
-              >
-                gspy
-              </TextLink>
-            </p>
-          </article>
-          <article className="award-cell bg-background/90 p-6" data-reveal>
-            <p className="text-sm text-muted-foreground">Listed</p>
-            <h3 className="mt-2 text-lg font-medium">Awesome Go</h3>
-            <p className="mt-2 text-base leading-7 text-muted-foreground">
-              procscope and gspy are listed in Awesome Go.
-            </p>
-            <p className="mt-3 text-sm">
-              <TextLink
-                href="https://github.com/avelino/awesome-go#security"
-                external
-              >
-                Security section
-              </TextLink>
-            </p>
-          </article>
         </div>
       </div>
     </section>

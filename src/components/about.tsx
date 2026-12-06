@@ -1,22 +1,29 @@
+import type { CSSProperties } from 'react'
 import Image from 'next/image'
-import { elsewhere, study } from '@/data/site'
+import { SectionHeader } from '@/components/section-header'
+import { elsewhere, photos, study } from '@/data/site'
+
+const skills = [
+  { group: 'Languages', items: ['Python', 'Go', 'C', 'Bash', 'SQL'] },
+  {
+    group: 'AI',
+    items: ['LangGraph', 'Multi-agent workflows', 'LLM orchestration'],
+  },
+  { group: 'Integration', items: ['REST APIs', 'Webhooks'] },
+  { group: 'Tooling', items: ['Linux', 'Git', 'GitHub', 'CI/CD'] },
+]
 
 export function About() {
   const ieee = elsewhere.find((item) => item.title === 'IEEE')
 
   return (
-    <section id="about" className="scroll-mt-16 border-t border-border">
-      <div className="mx-auto max-w-5xl px-5 py-16 sm:px-6 md:py-24">
-        <div className="grid items-start gap-10 md:grid-cols-[minmax(0,1fr)_260px] md:gap-16">
+    <section id="about" className="section">
+      <div className="container-page">
+        <div className="grid items-start gap-12 md:grid-cols-[minmax(0,1fr)_280px] md:gap-16">
           <div>
-            <p className="section-kicker" data-reveal>
-              03 · About
-            </p>
-            <h2 className="section-title" data-split>
-              About
-            </h2>
+            <SectionHeader index="03" label="About" title="About me" />
             <div
-              className="mt-6 max-w-2xl space-y-4 text-base leading-7 text-muted-foreground"
+              className="mt-8 max-w-2xl space-y-5 text-lg leading-8 text-foreground/85"
               data-reveal
             >
               <p>
@@ -32,48 +39,96 @@ export function About() {
             </div>
           </div>
 
-          <figure className="portrait-frame md:mt-10" data-reveal>
+          <figure className="portrait-frame md:mt-4" data-reveal>
             <Image
               src="/moatasem-khorma.jpg"
               alt="Mutasem Kharma smiling, in a black jacket and white shirt, in front of a light stone wall."
               width={602}
               height={536}
-              sizes="(min-width: 768px) 260px, 70vw"
-              className="h-auto w-full rounded-md"
+              sizes="(min-width: 768px) 280px, 80vw"
+              className="h-auto w-full rounded-2xl"
             />
           </figure>
         </div>
 
-        <div className="mt-12 grid gap-12 md:grid-cols-2" data-reveal>
-          <div>
-            <h3 className="text-lg font-medium">Study</h3>
-            <div className="mt-4 divide-y divide-border border-y border-border">
+        <div className="mt-16 grid gap-5 md:grid-cols-3">
+          <div className="surface p-6" data-reveal>
+            <h3 className="card-label">Study</h3>
+            <ol className="mt-5 space-y-6">
               {study.map((item) => (
-                <div key={item.title} className="py-4">
-                  <p className="text-sm text-muted-foreground">{item.when}</p>
+                <li key={item.title} className="timeline-item">
+                  <p className="font-mono text-xs text-muted-foreground">
+                    {item.when}
+                  </p>
                   <p className="mt-1 font-medium">{item.title}</p>
-                  <p className="mt-1 text-base leading-7 text-muted-foreground">
+                  <p className="mt-1 text-sm leading-6 text-muted-foreground">
                     {item.detail}
                   </p>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div
+            className="surface p-6 md:col-span-2"
+            style={{ '--reveal-delay': '80ms' } as CSSProperties}
+            data-reveal
+          >
+            <h3 className="card-label">Skills</h3>
+            <dl className="mt-5 grid gap-5 sm:grid-cols-2">
+              {skills.map((row) => (
+                <div key={row.group}>
+                  <dt className="text-sm text-muted-foreground">{row.group}</dt>
+                  <dd className="mt-2 flex flex-wrap gap-1.5">
+                    {row.items.map((item) => (
+                      <span key={item} className="chip">
+                        {item}
+                      </span>
+                    ))}
+                  </dd>
                 </div>
               ))}
-            </div>
-          </div>
-          <div>
-            <h3 className="text-lg font-medium">Skills</h3>
-            <p className="mt-4 text-base leading-7 text-muted-foreground">
-              Python, Go, C, Bash, and SQL. LangGraph, multi-agent workflows,
-              and LLM orchestration. REST APIs and webhooks. Linux, Git, GitHub,
-              and CI/CD.
-            </p>
+            </dl>
             {ieee ? (
-              <div className="mt-8">
-                <h3 className="text-lg font-medium">{ieee.title}</h3>
-                <p className="mt-2 text-base leading-7 text-muted-foreground">
-                  {ieee.detail}
+              <div className="mt-6 border-t border-border/70 pt-5">
+                <p className="text-sm text-muted-foreground">Community</p>
+                <p className="mt-1">
+                  <span className="font-medium">{ieee.title}</span>
+                  <span className="text-muted-foreground">
+                    {' '}
+                    · {ieee.detail}
+                  </span>
                 </p>
               </div>
             ) : null}
+          </div>
+        </div>
+
+        <div id="photos" className="mt-20">
+          <h3 className="subsection-title" data-reveal>
+            Photos
+          </h3>
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            {photos.map((photo, index) => (
+              <figure
+                key={photo.src}
+                className="surface overflow-hidden"
+                style={{ '--reveal-delay': `${index * 80}ms` } as CSSProperties}
+                data-reveal
+              >
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  width={photo.width}
+                  height={photo.height}
+                  sizes="(min-width: 768px) 40vw, 100vw"
+                  className="aspect-[3/2] h-auto w-full object-cover"
+                />
+                <figcaption className="px-5 py-4 text-sm leading-6 text-muted-foreground">
+                  {photo.caption}
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </div>

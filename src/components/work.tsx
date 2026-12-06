@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
+import { SectionHeader } from '@/components/section-header'
+import { SpotlightCard } from '@/components/spotlight-card'
 import { TextLink } from '@/components/text-link'
-import { TiltCard } from '@/components/tilt-card'
 import { featuredCards, projects } from '@/data/site'
 
 const featuredIds = new Set<string>(featuredCards.map((card) => card.id))
@@ -17,112 +18,106 @@ export function Work() {
   const others = projects.filter((project) => !featuredIds.has(project.id))
 
   return (
-    <section id="work" className="scroll-mt-16 border-t border-border">
-      <div className="mx-auto max-w-5xl px-5 py-16 sm:px-6 md:py-24">
-        <p className="section-kicker" data-reveal>
-          01 · Work
-        </p>
-        <h2 className="section-title" data-split>
-          Selected work
-        </h2>
-        <div className="mt-10 grid gap-5 md:grid-cols-2">
+    <section id="work" className="section">
+      <div className="container-page">
+        <SectionHeader
+          index="01"
+          label="Work"
+          title="Selected work"
+          lead="Four projects in detail, then the rest of what I have built."
+        />
+
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
           {featured.map((project, index) => (
-            <TiltCard
+            <SpotlightCard
               key={project.id}
               id={project.id}
-              className="flex flex-col border border-border bg-card/85 backdrop-blur-sm"
-              style={{ '--reveal-delay': `${index * 90}ms` } as CSSProperties}
+              className="flex flex-col p-6 md:p-7"
+              style={{ '--reveal-delay': `${index * 80}ms` } as CSSProperties}
             >
-              <div className="border-b border-border px-5 py-6">
-                <p className="font-mono text-xs tracking-wide text-muted-foreground">
+              <div className="flex items-baseline justify-between gap-4">
+                <h3 className="text-xl font-semibold tracking-tight">
                   {project.title}
-                </p>
-                {project.layout === 'grid' ? (
-                  <ul className="mt-4 grid grid-cols-2 gap-2 font-mono text-sm">
-                    {project.figure.map((step) => (
-                      <li key={step} className="border border-border px-3 py-2">
-                        {step}
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <ol className="mt-4 font-mono text-sm leading-6">
-                    {project.figure.map((step, index) => (
-                      <li key={step}>
-                        {index > 0 ? (
-                          <div
-                            className="text-muted-foreground"
-                            aria-hidden="true"
-                          >
-                            ↓
-                          </div>
-                        ) : null}
-                        <div>{step}</div>
-                      </li>
-                    ))}
-                  </ol>
-                )}
-              </div>
-              <div className="flex flex-1 flex-col p-5">
+                </h3>
                 {project.date ? (
-                  <p className="text-sm text-muted-foreground">
+                  <p className="shrink-0 font-mono text-xs text-muted-foreground">
                     {project.date}
                   </p>
                 ) : null}
-                <h3 className="mt-1 text-xl font-medium tracking-tight">
-                  {project.title}
-                </h3>
-                <p className="mt-3 text-base leading-7 text-muted-foreground">
-                  {project.summary}
-                </p>
-                {project.note ? (
-                  <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                    {project.note}
-                  </p>
-                ) : null}
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {project.stack.map((item) => (
-                    <li
-                      key={item}
-                      className="border border-border px-2 py-1 text-xs text-muted-foreground"
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-                  {project.links.map((link) => (
-                    <TextLink key={link.href} href={link.href} external>
-                      {link.label}
-                    </TextLink>
-                  ))}
-                </p>
               </div>
-            </TiltCard>
+
+              <p className="mt-3 text-[0.96875rem] leading-7 text-muted-foreground">
+                {project.summary}
+              </p>
+
+              <ul
+                className="mt-5 flex flex-wrap items-center gap-1.5 font-mono text-xs"
+                aria-label={
+                  project.layout === 'grid' ? 'What it records' : 'How it flows'
+                }
+              >
+                {project.figure.map((step, i) => (
+                  <li key={step} className="flex items-center gap-1.5">
+                    {i > 0 && project.layout !== 'grid' ? (
+                      <span aria-hidden="true" className="text-primary/70">
+                        →
+                      </span>
+                    ) : null}
+                    <span className="flow-step">{step}</span>
+                  </li>
+                ))}
+              </ul>
+
+              {project.note ? (
+                <p className="mt-4 text-sm leading-6 text-muted-foreground/80">
+                  {project.note}
+                </p>
+              ) : null}
+
+              <div className="mt-auto pt-6">
+                <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-border/70 pt-5">
+                  <ul className="flex flex-wrap gap-1.5" aria-label="Stack">
+                    {project.stack.map((item) => (
+                      <li key={item} className="chip">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+                    {project.links.map((link) => (
+                      <TextLink key={link.href} href={link.href} external>
+                        {link.label}
+                      </TextLink>
+                    ))}
+                  </p>
+                </div>
+              </div>
+            </SpotlightCard>
           ))}
         </div>
-      </div>
 
-      <div className="border-t border-border bg-background/60 backdrop-blur-[2px]">
-        <div className="mx-auto max-w-5xl px-5 py-16 sm:px-6 md:py-24">
-          <h2 className="text-3xl font-medium tracking-tight" data-reveal>
-            Other work
-          </h2>
-          <div className="mt-8 divide-y divide-border border-y border-border">
-            {others.map((project) => (
+        <div className="mt-24">
+          <h3 className="subsection-title" data-reveal>
+            More projects
+          </h3>
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {others.map((project, index) => (
               <article
                 key={project.id}
                 id={project.id}
-                className="py-8"
+                className="surface flex flex-col p-6"
+                style={
+                  { '--reveal-delay': `${(index % 3) * 70}ms` } as CSSProperties
+                }
                 data-reveal
               >
-                <h3 className="text-xl font-medium tracking-tight">
+                <h4 className="text-lg font-semibold tracking-tight">
                   {project.title}
-                </h3>
-                <p className="mt-3 max-w-2xl text-base leading-7 text-muted-foreground">
+                </h4>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
                   {project.description}
                 </p>
-                <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                <p className="mt-auto flex flex-wrap gap-x-4 gap-y-2 pt-5 text-sm">
                   {project.links.map((link) => (
                     <TextLink key={link.href} href={link.href} external>
                       {link.label}

@@ -8,9 +8,9 @@ const proof = [
 
 export function Hero() {
   return (
-    <section className="relative mx-auto flex min-h-[calc(100svh-3.5rem)] max-w-5xl flex-col justify-end px-5 pt-[33svh] pb-14 sm:px-6 md:justify-center md:pt-16 md:pb-24">
+    <section className="container-page relative flex min-h-[calc(100svh-3.5rem)] flex-col justify-end pt-[33svh] pb-16 md:justify-center md:pt-16 md:pb-24">
       <div className="relative max-w-xl">
-        <p className="section-kicker" data-reveal>
+        <p className="hero-kicker" data-reveal>
           Amman · Graduating 2027
         </p>
         <h1 className="hero-title" data-split>
@@ -28,36 +28,26 @@ export function Hero() {
           </span>
         </p>
         <p
-          className="mt-6 max-w-lg text-xl leading-snug text-foreground md:text-2xl"
+          className="mt-6 max-w-lg text-xl leading-relaxed text-foreground/90 md:text-[1.375rem]"
           data-reveal
         >
           Computer Engineering student building AI agents, automation, and Linux
           tooling with eBPF.
         </p>
 
-        <ul className="mt-6 flex flex-wrap gap-2" data-reveal>
+        <ul className="mt-7 flex flex-wrap gap-2" data-reveal>
           {proof.map((item) => (
-            <li key={item} className="proof-chip">
+            <li key={item} className="chip chip-warm">
               {item}
             </li>
           ))}
         </ul>
 
-        <div
-          className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
-          data-reveal
-        >
-          <a
-            href="#work"
-            className="btn-glow inline-flex min-h-12 items-center justify-center bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors duration-200 hover:bg-[#E8901E]"
-          >
+        <div className="mt-9 flex flex-wrap items-center gap-3" data-reveal>
+          <a href="#work" className="btn btn-primary">
             View work
           </a>
-          <a
-            href={profiles.cv}
-            download
-            className="inline-flex min-h-12 items-center justify-center border border-border bg-background/40 px-6 text-sm font-medium backdrop-blur-sm transition-colors duration-200 hover:border-[#E0A44A]"
-          >
+          <a href={profiles.cv} download className="btn btn-ghost">
             Download CV
           </a>
         </div>

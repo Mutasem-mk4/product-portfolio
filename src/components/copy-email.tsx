@@ -28,7 +28,7 @@ export function CopyEmail({ email }: { email: string }) {
     <button
       type="button"
       onClick={onCopy}
-      className="min-h-11 border border-border px-4 text-sm text-foreground hover:border-[#E0A44A]"
+      className="btn btn-ghost"
       aria-live="polite"
     >
       {label}

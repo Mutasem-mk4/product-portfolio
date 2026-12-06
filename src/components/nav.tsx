@@ -3,14 +3,15 @@
 import { useEffect, useState } from 'react'
 
 const links = [
-  { label: 'Work', href: '#work' },
-  { label: 'Awards', href: '#awards' },
-  { label: 'About', href: '#about' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Work', id: 'work' },
+  { label: 'Awards', id: 'awards' },
+  { label: 'About', id: 'about' },
+  { label: 'Contact', id: 'contact' },
 ]
 
 export function Nav() {
   const [open, setOpen] = useState(false)
+  const [active, setActive] = useState('')
 
   useEffect(() => {
     if (!open) return
@@ -21,19 +22,44 @@ export function Nav() {
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
+  // Mark the section the reader is in.
+  useEffect(() => {
+    const sections = links
+      .map((link) => document.getElementById(link.id))
+      .filter((el): el is HTMLElement => el !== null)
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(entry.target.id)
+        }
+      },
+      { rootMargin: '-40% 0px -55% 0px' },
+    )
+    for (const section of sections) observer.observe(section)
+    const onTop = () => {
+      if (window.scrollY < window.innerHeight * 0.4) setActive('')
+    }
+    window.addEventListener('scroll', onTop, { passive: true })
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', onTop)
+    }
+  }, [])
+
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/70 backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-5 sm:px-6">
-        <a href="#top" className="text-sm font-medium tracking-tight">
+    <header className="site-nav sticky top-0 z-40">
+      <div className="container-page flex h-14 items-center justify-between gap-4">
+        <a href="#top" className="text-sm font-semibold tracking-tight">
           Mutasem Kharma
         </a>
 
-        <nav aria-label="Primary" className="hidden items-center gap-6 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
           {links.map((link) => (
             <a
-              key={link.href}
-              href={link.href}
-              className="text-sm text-muted-foreground hover:text-foreground"
+              key={link.id}
+              href={`#${link.id}`}
+              className="nav-link"
+              aria-current={active === link.id ? 'true' : undefined}
             >
               {link.label}
             </a>
@@ -42,7 +68,7 @@ export function Nav() {
             href="https://github.com/Mutasem-mk4"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm text-muted-foreground hover:text-foreground"
+            className="nav-link"
           >
             GitHub
           </a>
@@ -58,6 +84,7 @@ export function Nav() {
           {open ? 'Close' : 'Menu'}
         </button>
       </div>
+      <div className="scroll-progress" aria-hidden="true" />
 
       {open ? (
         <nav
@@ -67,8 +94,8 @@ export function Nav() {
         >
           {links.map((link) => (
             <a
-              key={link.href}
-              href={link.href}
+              key={link.id}
+              href={`#${link.id}`}
               className="block py-3 text-base"
               onClick={() => setOpen(false)}
             >
