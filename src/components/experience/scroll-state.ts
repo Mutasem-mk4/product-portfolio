@@ -13,6 +13,8 @@ export const scrollState = {
   t: 0,
   /** `t` after easing, as the camera uses it. Set by the camera rig. */
   smoothT: 0,
+  /** Scroll speed in px per frame, signed. */
+  velocity: 0,
   /** Pointer in normalized device coordinates, 0 when idle. */
   pointer: { x: 0, y: 0, active: false },
   reducedMotion: false,
@@ -20,6 +22,18 @@ export const scrollState = {
 
 /** How far the camera sinks per section, in world units: the dust drifts up. */
 export const SINK = 2.2
+
+/**
+ * The camera's weave through the dots as `t` grows: it swings side to
+ * side and pushes forward, on top of the sink. The globe follows the same
+ * offset, so it stays framed while the dots stream past.
+ */
+export function flight(t: number, mobile: boolean) {
+  return {
+    x: Math.sin(t * 1.25) * (mobile ? 0.5 : 1.1),
+    z: -t * 0.9,
+  }
+}
 
 let anchors: number[] = [0, 1, 2, 3, 4]
 
@@ -39,7 +53,7 @@ export function measureAnchors() {
   }
 }
 
-export function updateFromScroll(scrollY: number) {
+export function updateFromScroll(scrollY: number, velocity = 0) {
   const vh = window.innerHeight
   const max = Math.max(document.documentElement.scrollHeight - vh, 1)
   // A section is "reached" when its top is a quarter down the screen.
@@ -62,4 +76,5 @@ export function updateFromScroll(scrollY: number) {
   }
 
   scrollState.t = Math.min(Math.max(t, 0), 4)
+  scrollState.velocity = velocity
 }

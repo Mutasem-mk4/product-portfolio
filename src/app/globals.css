@@ -464,10 +464,12 @@ html.lenis {
 /* Reveal on scroll: a short, gentle rise. Only hidden once the observer runs. */
 .reveal-ready [data-reveal] {
   opacity: 0;
-  transform: translate3d(0, 18px, 0);
+  transform: translate3d(0, 28px, 0);
+  filter: blur(8px);
   transition:
-    opacity 0.8s cubic-bezier(0.22, 0.61, 0.36, 1),
-    transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1),
+    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
     border-color 0.3s ease;
   transition-delay: var(--reveal-delay, 0ms);
 }
@@ -475,6 +477,23 @@ html.lenis {
 .reveal-ready [data-reveal].is-visible {
   opacity: 1;
   transform: none;
+  filter: none;
+}
+
+/* Cards tilt toward the mouse once they have come in. */
+.spotlight {
+  --rx: 0deg;
+  --ry: 0deg;
+}
+
+.reveal-ready .spotlight.is-visible,
+html:not(.reveal-ready) .spotlight {
+  transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition:
+    transform 0.25s ease-out,
+    border-color 0.3s ease,
+    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -485,5 +504,9 @@ html.lenis {
   .scroll-progress {
     animation: none;
     display: none;
+  }
+
+  .spotlight {
+    transform: none !important;
   }
 }

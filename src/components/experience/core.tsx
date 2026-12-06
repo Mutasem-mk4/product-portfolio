@@ -4,7 +4,7 @@ import { useFrame } from '@react-three/fiber'
 import { easing } from 'maath'
 import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
-import { ramp, scrollState, SINK } from './scroll-state'
+import { flight, ramp, scrollState, SINK } from './scroll-state'
 import { fibonacciSphere, seeded } from './shapes'
 
 /**
@@ -152,12 +152,13 @@ export function Core({
     s.spin = t * 1.1
 
     if (root.current) {
+      const f = flight(t, mobile)
       root.current.position.set(
-        position.x,
+        position.x + f.x,
         position.y +
           -t * SINK +
           (reducedMotion ? 0 : Math.sin(frame.clock.elapsedTime * 0.6) * 0.08),
-        position.z,
+        position.z + f.z,
       )
       root.current.visible = s.opacity > 0.01
     }

@@ -15,7 +15,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { Core } from './core'
 import { Dust } from './dust'
-import { SINK, scrollState } from './scroll-state'
+import { flight, SINK, scrollState } from './scroll-state'
 
 const BACKGROUND = '#0e0d0b'
 
@@ -36,18 +36,20 @@ function CameraRig({ layout }: { layout: Layout }) {
     look: new THREE.Vector3(0, layout.lookY, 0),
     pos: new THREE.Vector3(),
     t: scrollState.t,
+    fov: layout.fov,
   })
 
   useFrame((state, dt) => {
-    const cam = state.camera
+    const cam = state.camera as THREE.PerspectiveCamera
     const s = v.current
     const reduced = scrollState.reducedMotion
     if (reduced) s.t = scrollState.t
-    else easing.damp(s, 't', scrollState.t, 0.3, dt)
+    else easing.damp(s, 't', scrollState.t, 0.35, dt)
     scrollState.smoothT = s.t
 
     const y = -s.t * SINK
-    s.pos.set(layout.camera.x, layout.camera.y + y, layout.camera.z)
+    const f = flight(s.t, layout.mobile)
+    s.pos.set(layout.camera.x + f.x, layout.camera.y + y, layout.camera.z + f.z)
     if (!reduced) {
       const time = state.clock.elapsedTime
       const { pointer } = scrollState
@@ -55,12 +57,24 @@ function CameraRig({ layout }: { layout: Layout }) {
         (pointer.active ? pointer.x : 0) * 0.35 + Math.sin(time * 0.2) * 0.06
       s.pos.y +=
         (pointer.active ? pointer.y : 0) * 0.22 + Math.cos(time * 0.17) * 0.05
-      easing.damp3(cam.position, s.pos, 0.35, dt)
+      easing.damp3(cam.position, s.pos, 0.25, dt)
     } else {
       cam.position.copy(s.pos)
     }
-    s.look.set(0, layout.lookY + y, 0)
+    // Looking a little less far to the side than the camera moves turns
+    // the view gently into each swing.
+    s.look.set(f.x * 0.6, layout.lookY + y, f.z)
     cam.lookAt(s.look)
+
+    // Widen the lens a little while scrolling fast: a sense of speed.
+    const kick = reduced
+      ? 0
+      : Math.min(Math.abs(scrollState.velocity) * 0.18, 7)
+    easing.damp(s, 'fov', layout.fov + kick, 0.3, dt)
+    if (Math.abs(cam.fov - s.fov) > 0.01) {
+      cam.fov = s.fov
+      cam.updateProjectionMatrix()
+    }
   })
 
   return null
