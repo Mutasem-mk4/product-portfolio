@@ -20,7 +20,7 @@ export function Awards() {
         <p className="section-kicker" data-reveal>
           02 · Recognition
         </p>
-        <h2 className="section-title" data-reveal>
+        <h2 className="section-title" data-split>
           Awards and recognition
         </h2>
         <div className="mt-10 grid gap-px border border-border bg-border sm:grid-cols-2">

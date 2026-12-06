@@ -22,7 +22,7 @@ export function Work() {
         <p className="section-kicker" data-reveal>
           01 · Work
         </p>
-        <h2 className="section-title" data-reveal>
+        <h2 className="section-title" data-split>
           Selected work
         </h2>
         <div className="mt-10 grid gap-5 md:grid-cols-2">

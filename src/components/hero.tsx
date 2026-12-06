@@ -9,14 +9,11 @@ const proof = [
 export function Hero() {
   return (
     <section className="relative mx-auto flex min-h-[calc(100svh-3.5rem)] max-w-5xl flex-col justify-end px-5 pt-[33svh] pb-14 sm:px-6 md:justify-center md:pt-16 md:pb-24">
-      {/* Shown until the 3D scene draws, and if WebGL is unavailable. */}
-      <div className="hero-glow" aria-hidden="true" />
-
       <div className="relative max-w-xl">
         <p className="section-kicker" data-reveal>
           Amman · Graduating 2027
         </p>
-        <h1 className="hero-title" data-reveal>
+        <h1 className="hero-title" data-split>
           Mutasem
           <br />
           Kharma

@@ -12,7 +12,7 @@ export function About() {
             <p className="section-kicker" data-reveal>
               03 · About
             </p>
-            <h2 className="section-title" data-reveal>
+            <h2 className="section-title" data-split>
               About
             </h2>
             <div

@@ -67,36 +67,33 @@ body {
 
 /* ---------- 3D scene and motion ---------- */
 
-.scene-host canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  transition: opacity 1.4s ease;
+.experience-host {
+  /* Visible until the scene draws, and if WebGL is unavailable. */
+  background:
+    radial-gradient(60vmax 60vmax at 78% 38%, rgb(224 164 74 / 0.16), transparent 60%),
+    radial-gradient(40vmax 40vmax at 70% 45%, rgb(255 122 26 / 0.08), transparent 70%),
+    #0e0d0b;
 }
 
-.scene-host[data-ready='true'] canvas {
+.experience-host canvas {
+  opacity: 0;
+  transition: opacity 1.6s ease;
+}
+
+.experience-host[data-ready='true'] canvas {
   opacity: 1;
 }
 
-/* Soft light where the scene sits; also the fallback without WebGL. */
-.hero-glow {
-  position: absolute;
-  inset: -10% -20% auto auto;
-  width: min(70vw, 720px);
-  aspect-ratio: 1;
-  pointer-events: none;
-  background:
-    radial-gradient(closest-side, rgb(224 164 74 / 0.22), transparent 70%),
-    radial-gradient(closest-side at 60% 40%, rgb(255 122 26 / 0.12), transparent 75%);
-  filter: blur(10px);
+@media (max-width: 767px) {
+  .experience-host {
+    background:
+      radial-gradient(70vmax 50vmax at 50% 22%, rgb(224 164 74 / 0.18), transparent 60%),
+      #0e0d0b;
+  }
 }
 
-@media (max-width: 767px) {
-  .hero-glow {
-    inset: 0 -30% auto -30%;
-    width: auto;
-  }
+html.lenis {
+  scroll-behavior: auto;
 }
 
 .hero-title {
@@ -104,10 +101,8 @@ body {
   font-weight: 600;
   line-height: 0.95;
   letter-spacing: -0.045em;
-  background: linear-gradient(180deg, #fffaf0 0%, #f3efe6 45%, #b9a98c 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #f7f1e6;
+  text-shadow: 0 0 40px rgb(224 164 74 / 0.18);
 }
 
 .section-kicker {

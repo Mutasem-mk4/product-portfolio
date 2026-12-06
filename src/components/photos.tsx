@@ -5,7 +5,7 @@ export function Photos() {
   return (
     <section id="photos" className="scroll-mt-16 border-t border-border">
       <div className="mx-auto max-w-5xl px-5 py-16 sm:px-6 md:py-24">
-        <h2 className="section-title" data-reveal>
+        <h2 className="section-title" data-split>
           Photos
         </h2>
         <div className="mt-10 grid gap-12 md:grid-cols-2">

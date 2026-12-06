@@ -1,11 +1,11 @@
 import { About } from '@/components/about'
+import { MotionProvider } from '@/components/experience/motion-provider'
 import { Awards } from '@/components/awards'
 import { Contact } from '@/components/contact'
 import { Hero } from '@/components/hero'
 import { Nav } from '@/components/nav'
 import { Photos } from '@/components/photos'
 import { RevealObserver } from '@/components/reveal-observer'
-import { SceneLoader } from '@/components/scene/scene-loader'
 import { Work } from '@/components/work'
 import { profiles } from '@/data/site'
 
@@ -18,7 +18,7 @@ export default function Home() {
       >
         Skip to content
       </a>
-      <SceneLoader />
+      <MotionProvider />
       <RevealObserver />
       <Nav />
       <main id="content" className="relative z-10">

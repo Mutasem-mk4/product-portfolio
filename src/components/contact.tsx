@@ -16,7 +16,7 @@ export function Contact() {
         <p className="section-kicker" data-reveal>
           04 · Contact
         </p>
-        <h2 className="hero-title max-w-3xl" data-reveal>
+        <h2 className="hero-title max-w-3xl" data-split>
           Let&rsquo;s build something.
         </h2>
         <p
