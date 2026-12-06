@@ -12,23 +12,37 @@ const links = [
 export function Contact() {
   return (
     <section id="contact" className="scroll-mt-16 border-t border-border">
-      <div className="mx-auto max-w-5xl px-5 py-16 sm:px-6 md:py-24">
-        <h2 className="text-3xl font-medium tracking-tight">Contact</h2>
-        <p className="mt-5 max-w-2xl text-[1.0625rem] leading-7 text-muted-foreground">
+      <div className="mx-auto max-w-5xl px-5 py-24 sm:px-6 md:py-40">
+        <p className="section-kicker" data-reveal>
+          04 · Contact
+        </p>
+        <h2 className="hero-title max-w-3xl" data-reveal>
+          Let&rsquo;s build something.
+        </h2>
+        <p
+          className="mt-6 max-w-2xl text-[1.0625rem] leading-7 text-muted-foreground"
+          data-reveal
+        >
           Email is the best way to reach me.
         </p>
 
-        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <div
+          className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4"
+          data-reveal
+        >
           <a
             href={`mailto:${profiles.email}`}
-            className="inline-flex min-h-11 items-center bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-[#E8901E]"
+            className="btn-glow inline-flex min-h-12 items-center bg-primary px-5 text-sm font-medium text-primary-foreground hover:bg-[#E8901E]"
           >
             {profiles.email}
           </a>
           <CopyEmail email={profiles.email} />
         </div>
 
-        <ul className="mt-14 space-y-3 text-sm">
+        <ul
+          className="mt-14 flex flex-wrap gap-x-8 gap-y-3 text-sm"
+          data-reveal
+        >
           {links.map((link) => (
             <li key={link.href}>
               <TextLink href={link.href} external>

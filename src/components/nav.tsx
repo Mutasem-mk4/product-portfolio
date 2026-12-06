@@ -22,7 +22,7 @@ export function Nav() {
   }, [open])
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background">
+    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/70 backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-5 sm:px-6">
         <a href="#top" className="text-sm font-medium tracking-tight">
           Mutasem Kharma

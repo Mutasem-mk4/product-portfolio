@@ -17,12 +17,19 @@ export function Awards() {
   return (
     <section id="awards" className="scroll-mt-16 border-t border-border">
       <div className="mx-auto max-w-5xl px-5 py-16 sm:px-6 md:py-24">
-        <h2 className="text-3xl font-medium tracking-tight">
+        <p className="section-kicker" data-reveal>
+          02 · Recognition
+        </p>
+        <h2 className="section-title" data-reveal>
           Awards and recognition
         </h2>
         <div className="mt-10 grid gap-px border border-border bg-border sm:grid-cols-2">
           {items.map((item) => (
-            <article key={item.title} className="bg-background p-6">
+            <article
+              key={item.title}
+              className="award-cell bg-background/90 p-6"
+              data-reveal
+            >
               <p className="text-sm text-muted-foreground">{item.label}</p>
               <h3 className="mt-2 text-lg font-medium">{item.title}</h3>
               <p className="mt-2 text-base leading-7 text-muted-foreground">
@@ -30,7 +37,7 @@ export function Awards() {
               </p>
             </article>
           ))}
-          <article className="bg-background p-6">
+          <article className="award-cell bg-background/90 p-6" data-reveal>
             <p className="text-sm text-muted-foreground">Packaged</p>
             <h3 className="mt-2 text-lg font-medium">BlackArch</h3>
             <p className="mt-2 text-base leading-7 text-muted-foreground">
@@ -51,7 +58,7 @@ export function Awards() {
               </TextLink>
             </p>
           </article>
-          <article className="bg-background p-6">
+          <article className="award-cell bg-background/90 p-6" data-reveal>
             <p className="text-sm text-muted-foreground">Listed</p>
             <h3 className="mt-2 text-lg font-medium">Awesome Go</h3>
             <p className="mt-2 text-base leading-7 text-muted-foreground">

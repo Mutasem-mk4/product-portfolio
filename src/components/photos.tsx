@@ -5,10 +5,12 @@ export function Photos() {
   return (
     <section id="photos" className="scroll-mt-16 border-t border-border">
       <div className="mx-auto max-w-5xl px-5 py-16 sm:px-6 md:py-24">
-        <h2 className="text-3xl font-medium tracking-tight">Photos</h2>
+        <h2 className="section-title" data-reveal>
+          Photos
+        </h2>
         <div className="mt-10 grid gap-12 md:grid-cols-2">
           {photos.map((photo) => (
-            <figure key={photo.src}>
+            <figure key={photo.src} data-reveal className="photo-frame">
               <Image
                 src={photo.src}
                 alt={photo.alt}

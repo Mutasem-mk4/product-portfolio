@@ -1,4 +1,6 @@
+import type { CSSProperties } from 'react'
 import { TextLink } from '@/components/text-link'
+import { TiltCard } from '@/components/tilt-card'
 import { featuredCards, projects } from '@/data/site'
 
 const featuredIds = new Set<string>(featuredCards.map((card) => card.id))
@@ -17,13 +19,19 @@ export function Work() {
   return (
     <section id="work" className="scroll-mt-16 border-t border-border">
       <div className="mx-auto max-w-5xl px-5 py-16 sm:px-6 md:py-24">
-        <h2 className="text-3xl font-medium tracking-tight">Selected work</h2>
+        <p className="section-kicker" data-reveal>
+          01 · Work
+        </p>
+        <h2 className="section-title" data-reveal>
+          Selected work
+        </h2>
         <div className="mt-10 grid gap-5 md:grid-cols-2">
-          {featured.map((project) => (
-            <article
+          {featured.map((project, index) => (
+            <TiltCard
               key={project.id}
               id={project.id}
-              className="flex flex-col border border-border bg-card transition-colors duration-200 hover:border-[#3a372f]"
+              className="flex flex-col border border-border bg-card/85 backdrop-blur-sm"
+              style={{ '--reveal-delay': `${index * 90}ms` } as CSSProperties}
             >
               <div className="border-b border-border px-5 py-6">
                 <p className="font-mono text-xs tracking-wide text-muted-foreground">
@@ -42,7 +50,10 @@ export function Work() {
                     {project.figure.map((step, index) => (
                       <li key={step}>
                         {index > 0 ? (
-                          <div className="text-muted-foreground" aria-hidden="true">
+                          <div
+                            className="text-muted-foreground"
+                            aria-hidden="true"
+                          >
                             ↓
                           </div>
                         ) : null}
@@ -54,7 +65,9 @@ export function Work() {
               </div>
               <div className="flex flex-1 flex-col p-5">
                 {project.date ? (
-                  <p className="text-sm text-muted-foreground">{project.date}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {project.date}
+                  </p>
                 ) : null}
                 <h3 className="mt-1 text-xl font-medium tracking-tight">
                   {project.title}
@@ -85,17 +98,24 @@ export function Work() {
                   ))}
                 </p>
               </div>
-            </article>
+            </TiltCard>
           ))}
         </div>
       </div>
 
-      <div className="border-t border-border">
+      <div className="border-t border-border bg-background/60 backdrop-blur-[2px]">
         <div className="mx-auto max-w-5xl px-5 py-16 sm:px-6 md:py-24">
-          <h2 className="text-3xl font-medium tracking-tight">Other work</h2>
+          <h2 className="text-3xl font-medium tracking-tight" data-reveal>
+            Other work
+          </h2>
           <div className="mt-8 divide-y divide-border border-y border-border">
             {others.map((project) => (
-              <article key={project.id} id={project.id} className="py-8">
+              <article
+                key={project.id}
+                id={project.id}
+                className="py-8"
+                data-reveal
+              >
                 <h3 className="text-xl font-medium tracking-tight">
                   {project.title}
                 </h3>

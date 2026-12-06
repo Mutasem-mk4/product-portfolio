@@ -4,20 +4,24 @@ import { Contact } from '@/components/contact'
 import { Hero } from '@/components/hero'
 import { Nav } from '@/components/nav'
 import { Photos } from '@/components/photos'
+import { RevealObserver } from '@/components/reveal-observer'
+import { SceneLoader } from '@/components/scene/scene-loader'
 import { Work } from '@/components/work'
 import { profiles } from '@/data/site'
 
 export default function Home() {
   return (
-    <div id="top" className="min-h-screen bg-background text-foreground">
+    <div id="top" className="min-h-screen overflow-x-clip bg-background text-foreground">
       <a
         href="#content"
         className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:bg-primary focus:px-3 focus:py-2 focus:text-sm focus:text-primary-foreground"
       >
         Skip to content
       </a>
+      <SceneLoader />
+      <RevealObserver />
       <Nav />
-      <main id="content">
+      <main id="content" className="relative z-10">
         <Hero />
         <Work />
         <Awards />
@@ -25,7 +29,7 @@ export default function Home() {
         <Photos />
         <Contact />
       </main>
-      <footer className="border-t border-border">
+      <footer className="relative z-10 border-t border-border bg-background/80 backdrop-blur-sm">
         <div className="mx-auto flex max-w-5xl flex-col gap-3 px-5 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>
             © 2026 Mutasem Kharma
