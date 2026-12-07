@@ -10,8 +10,6 @@
  *   this photo is. The caption stays a description of the picture.
  * - zain-caption (photos[1]): the resume does not name the event.
  *   The other person is not named.
- * - reva-live-url: the resume does not list Reva or a live URL.
- *   GitHub only, until he supplies a URL.
  * - gspy-email: the BlackArch PKGBUILD lists mutasem@gspy.dev.
  *   The resume does not. It is not published here.
  *
@@ -92,46 +90,32 @@ export const projects = [
     ],
   },
   {
-    id: 'cne-family',
-    title: 'CNE Family',
+    id: 'autosdn-mtd',
+    title: 'AutoSDN-MTD Defense',
     description:
-      'A site for computer and network engineering students at Al-Balqa Applied University. It has a home page, an about page, courses, a tracker, and a page for asking to join. Written with JavaScript and Vite.',
+      'A research prototype of moving target defense for software-defined networks. One part spots suspicious activity in network telemetry and proposes a change: send the attacker to a decoy, change an IP address, or reroute a path. A deterministic compiler turns that into OpenFlow rules, and a verifier checks them before the controller applies them. It runs as a local simulation with a visual lab. Written in Python, with tests.',
     links: [
       {
         label: 'GitHub',
-        href: 'https://github.com/Mutasem-mk4/cne-family-official',
-      },
-      { label: 'Live site', href: 'https://cne-family-official.vercel.app' },
-    ],
-  },
-  {
-    id: 'reva-chalets',
-    title: 'Reva Chalets',
-    description:
-      'A booking site for chalets in Jordan, with English and Arabic pages. Next.js and Tailwind for the interface, Prisma and PostgreSQL for the data. The repository also uses Framer Motion, GSAP, and the Gemini API.',
-    // TODO(mutasem): reva-live-url — the resume has no live URL. Add one only if you publish it.
-    links: [
-      { label: 'GitHub', href: 'https://github.com/Mutasem-mk4/reva-chalets4' },
-    ],
-  },
-  {
-    id: 'vex',
-    title: 'Vex',
-    description:
-      'Vex checks one kind of API bug: whether one user\u2019s token can act on another user\u2019s object. You give it an OpenAPI file and two accounts. It calls an endpoint with the first user\u2019s token and the second user\u2019s id, and keeps the calls that succeed. Written in Go, with a Docker build in the repository.',
-    links: [{ label: 'GitHub', href: 'https://github.com/Mutasem-mk4/Vex' }],
-  },
-  {
-    id: 'aegis',
-    title: 'Aegis',
-    description:
-      'A FastAPI proxy meant to sit in front of an LLM provider. The repository describes it masking emails and card numbers, classifying the prompt, and forwarding a cleaned request. The local setup is Docker Compose with PostgreSQL and Redis. Written in Python.',
-    links: [
-      {
-        label: 'GitHub',
-        href: 'https://github.com/Mutasem-mk4/aegis-llm-firewall',
+        href: 'https://github.com/Mutasem-mk4/AutoSDN-MTD-Defense',
       },
     ],
+  },
+  {
+    id: 'mcpwn-red',
+    title: 'mcpwn-red',
+    description:
+      'A pre-engagement check for MCPwn, an AI pentesting engine that runs over MCP. It submits test tool definitions, simulates hostile tool output, and probes the tools a deployment exposes, then reports each check as pass, fail, or unknown. The README says a passing check does not prove a deployment is safe. Written in Python on the official MCP SDK, with tests, CI, and Debian packaging.',
+    links: [
+      { label: 'GitHub', href: 'https://github.com/Mutasem-mk4/mcpwn-red' },
+    ],
+  },
+  {
+    id: 'bola',
+    title: 'bola',
+    description:
+      'A command-line tool that looks for one API bug: one user reaching another user’s objects (BOLA, also called IDOR). You browse through its proxy or import a HAR file. It collects object ids, maps which account owns what, replays each request as the other accounts, and scores how likely each finding is. It also catches "200 with an error body" replies. Written in Go, with tests and CI.',
+    links: [{ label: 'GitHub', href: 'https://github.com/Mutasem-mk4/bola' }],
   },
   {
     id: 'kharma-sentinel',
@@ -150,15 +134,16 @@ export const projects = [
     ],
   },
   {
-    id: 'aura',
-    title: 'Aura',
+    id: 'cne-family',
+    title: 'CNE Family',
     description:
-      'A Python project for scripted testing of websites. The repository includes a command-line entry, Docker files, and report output. Its README describes the project as an automated bug-bounty runner.',
+      'A site for computer and network engineering students at Al-Balqa Applied University. It has a home page, an about page, courses, a tracker, and a page for asking to join. Written with JavaScript and Vite.',
     links: [
       {
         label: 'GitHub',
-        href: 'https://github.com/Mutasem-mk4/aura-framework',
+        href: 'https://github.com/Mutasem-mk4/cne-family-official',
       },
+      { label: 'Live site', href: 'https://cne-family-official.vercel.app' },
     ],
   },
 ] as const
