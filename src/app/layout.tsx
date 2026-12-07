@@ -23,7 +23,7 @@ const rubik = Rubik({
 
 const title = 'Mutasem Kharma (معتصم خرما) · Computer Engineering student'
 const description =
-  'Computer engineering student in Amman building AI agents, automation pipelines, and Linux systems tooling, with a focus on security. Senior year at Al-Balqa Applied University, expected graduation 2027.'
+  'Computer engineering student in Amman building AI agents, automation pipelines, and Linux systems tooling, with a focus on security. Senior year at Al-Balqa Applied University, expected graduation 2027. Open to internships.'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://mutasem.tech'),

@@ -26,7 +26,7 @@ export function Contact() {
             Let&rsquo;s build something.
           </h2>
           <p className="section-lead" data-reveal>
-            Email is the best way to reach me.
+            I am looking for an internship. Email is the best way to reach me.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3" data-reveal>
