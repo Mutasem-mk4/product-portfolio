@@ -23,7 +23,7 @@
 export const profiles = {
   email: 'kharma.mutasem@gmail.com',
   github: 'https://github.com/Mutasem-mk4',
-  linkedin: 'https://www.linkedin.com/in/mutasem-kharma',
+  linkedin: 'https://www.linkedin.com/in/mutasem-kharma-668499289/',
   x: 'https://x.com/Mutasem_tech',
   youtube: 'https://www.youtube.com/@Mutasem-tech',
   cv: '/Mutasem_Kharma_Resume.pdf',
